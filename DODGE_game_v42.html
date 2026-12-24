@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>은찬이의 재밌는게임</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at top,#1d3150,#090f1c 65%);color:#eef6ff;font-family:Pretendard,"Noto Sans KR",Arial,sans-serif}.wrap{width:min(94vw,560px);padding:22px 0}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}h1{margin:0;font-size:30px;letter-spacing:3px}h1 span{color:#45d7ff}.tag{color:#9fb3ca;font-size:12px;letter-spacing:1px}.panel{background:rgba(15,27,44,.92);border:1px solid #29415f;border-radius:18px;padding:14px;box-shadow:0 18px 55px #0008}.stats{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.stat{flex:1;background:#101f33;border:1px solid #263e5c;border-radius:11px;padding:9px 12px}.stat small{display:block;color:#8da6c2;font-size:11px;margin-bottom:3px}.stat strong{font-size:21px;font-variant-numeric:tabular-nums}canvas{width:100%;display:block;border-radius:12px;border:1px solid #2a4564;background:#0b1728;touch-action:none}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}button{border:0;border-radius:11px;padding:12px 14px;font-weight:800;cursor:pointer;color:#071321;background:#45d7ff;font-size:14px}button.secondary{color:#dceaff;background:#223852;border:1px solid #36516f}button.jump{background:#f6b84b;color:#241600}button.shield{background:#a78bfa;color:#160d32}button:active{transform:translateY(1px)}.hint{color:#9db1c8;font-size:12px;line-height:1.6;margin:12px 2px 0;text-align:center}.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#050b14b8;backdrop-filter:blur(5px)}.modal{width:min(92vw,390px);text-align:center;padding:28px 24px;border:1px solid #365777;border-radius:20px;background:#122238;box-shadow:0 20px 70px #000a}.modal h2{margin:0 0 8px;font-size:30px}.modal p{color:#a9bdd3;line-height:1.65;margin:8px 0 20px}.modal .big{font-size:42px;color:#45d7ff;font-weight:900;margin:10px 0}.hidden{display:none}.setup{width:min(94vw,460px);max-height:92vh;overflow:auto;text-align:left;padding:24px;background:linear-gradient(155deg,#152a43,#0c1728);border:1px solid #42617f;border-radius:22px;box-shadow:0 24px 80px #000c}.setup h2{text-align:center;margin:0 0 5px;font-size:27px}.setup .sub{text-align:center;color:#9fb6cf;font-size:13px;margin:0 0 20px}.setup h3{font-size:14px;color:#a9c4df;margin:17px 0 9px}.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{padding:0;border:2px solid #35516f;border-radius:14px;background:#14263b;color:#eaf5ff;overflow:hidden;text-align:left}.choice.selected{border-color:#53dcff;box-shadow:0 0 0 2px #53dcff33}.choice .art{height:86px;display:flex;align-items:center;justify-content:center;font-size:38px}.choice .desc{padding:9px 11px;font-size:13px}.choice .desc b{display:block;font-size:15px;margin-bottom:3px}.choice:disabled{opacity:.45;cursor:not-allowed}.setup select{width:100%;padding:11px;border-radius:10px;background:#0b1a2b;color:#eaf5ff;border:1px solid #395675;font-size:15px}.setup .start{display:block;width:100%;margin-top:21px;padding:15px;font-size:17px}.setup .tiny{font-size:11px;color:#8fa8c3;text-align:center;margin:10px 0 0}.legacy-modal{width:min(92vw,390px)}
+.dev-entry{width:100%;margin-top:10px;background:linear-gradient(135deg,#6339a8,#263b69);color:#fff;border:1px solid #9875e8}.dev-panel{margin-top:12px;padding:13px;border:1px solid #a77cff;border-radius:14px;background:linear-gradient(145deg,#21183b,#101e33)}.dev-panel h3{margin:0 0 7px;color:#d9c7ff}.dev-note{font-size:11px;color:#b7a6d8;margin:0 0 10px}.dev-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;margin:6px 0;border-radius:9px;background:#111e32;border:1px solid #394568}.dev-row span{font-size:12px;color:#e6eaff}.dev-row button{padding:7px 10px;font-size:11px;min-width:66px}.dev-on{background:#35c98a;color:#062619}.dev-off{background:#394b63;color:#e6efff}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.header-coins{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #8b6a28;border-radius:999px;background:linear-gradient(135deg,#493714,#17243a);color:#ffdc72;font-weight:900;font-size:16px;box-shadow:0 0 14px #ffca4933;font-variant-numeric:tabular-nums}.header-coins .coin-icon{display:inline-block;font-size:18px;filter:drop-shadow(0 0 5px #ffc83d)}.header-coins .coin-label{font-size:9px;letter-spacing:1px;color:#c8a85b}.header-coins.bump{animation:coinBump .48s ease}.coin-float{position:fixed;z-index:9999;pointer-events:none;color:#ffe16a;font-weight:1000;font-size:18px;text-shadow:0 2px 8px #000;animation:coinFloat .95s ease-out forwards}@keyframes coinBump{0%{transform:scale(1)}35%{transform:scale(1.22);box-shadow:0 0 24px #ffcf4d99}100%{transform:scale(1)}}@keyframes coinFloat{0%{opacity:0;transform:translateY(8px) scale(.75)}20%{opacity:1}100%{opacity:0;transform:translateY(-38px) scale(1.1)}}
+.economy-head{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b1a2b;border:1px solid #34516e;border-radius:12px;padding:11px 13px;margin-top:16px;color:#ffd66b}
+.economy-head b{font-size:19px}.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.shop-skin{border:1px solid #385674;border-radius:12px;background:#102139;color:#eaf5ff;padding:11px;text-align:left}
+.shop-skin.selected{border:2px solid #53dcff;padding:10px}.shop-skin .swatch{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.shop-skin small{display:block;color:#9db4ce;margin-top:5px}.upgrade-list{display:grid;gap:8px}
+.upgrade-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#102139;border:1px solid #304d6b;border-radius:11px;padding:10px}
+.upgrade-item b{font-size:13px}.upgrade-item small{display:block;color:#9db4ce;font-size:11px;margin-top:3px}
+.upgrade-item button{padding:9px 10px;white-space:nowrap;font-size:12px}.upgrade-item button:disabled{opacity:.45;cursor:not-allowed}.skill-item{border-color:#5b4d80}.skill-item button{min-width:94px}
+
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.header-coins{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #8b6a28;border-radius:999px;background:linear-gradient(135deg,#493714,#17243a);color:#ffdc72;font-weight:900;font-size:16px;box-shadow:0 0 14px #ffca4933;font-variant-numeric:tabular-nums}.header-coins .coin-icon{display:inline-block;font-size:18px;filter:drop-shadow(0 0 5px #ffc83d)}.header-coins .coin-label{font-size:9px;letter-spacing:1px;color:#c8a85b}.header-coins.bump{animation:coinBump .48s ease}.coin-float{position:fixed;z-index:9999;pointer-events:none;color:#ffe16a;font-weight:1000;font-size:18px;text-shadow:0 2px 8px #000;animation:coinFloat .95s ease-out forwards}@keyframes coinBump{0%{transform:scale(1)}35%{transform:scale(1.22);box-shadow:0 0 24px #ffcf4d99}100%{transform:scale(1)}}@keyframes coinFloat{0%{opacity:0;transform:translateY(8px) scale(.75)}20%{opacity:1}100%{opacity:0;transform:translateY(-38px) scale(1.1)}}
+.economy-head{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b1a2b;border:1px solid #34516e;border-radius:12px;padding:11px 13px;margin-top:16px;color:#ffd66b}
+.economy-head b{font-size:19px}.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.shop-skin{border:1px solid #385674;border-radius:12px;background:#102139;color:#eaf5ff;padding:11px;text-align:left}
+.shop-skin.selected{border:2px solid #53dcff;padding:10px}.shop-skin .swatch{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.shop-skin small{display:block;color:#9db4ce;margin-top:5px}.shop-skin:disabled{opacity:.65}
+.upgrade-list{display:grid;gap:8px}.upgrade-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#102139;border:1px solid #304d6b;border-radius:11px;padding:10px}
+.upgrade-item b{font-size:13px}.upgrade-item small{display:block;color:#9db4ce;font-size:11px;margin-top:3px}
+.upgrade-item button{padding:9px 10px;white-space:nowrap;font-size:12px}.upgrade-item button:disabled{opacity:.45;cursor:not-allowed}.skill-item{border-color:#5b4d80}.skill-item button{min-width:94px}@media(max-width:420px){h1{font-size:25px}.stat strong{font-size:18px}button{padding:11px 9px;font-size:12px}}
+.dev-reset-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.dev-reset-actions button{background:#8b3544;color:white}.dev-reset-actions button:nth-child(2){background:#a56a22}.dev-reset-actions button:nth-child(3){background:#465b83}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 style="letter-spacing:0"><span>은찬이의</span> 재밌는게임</h1><div class="header-right"><div class="header-coins" id="headerCoinBox"><span class="coin-icon">🪙</span><span id="headerCoinCount">0</span><span class="coin-label">COINS</span></div><div class="tag">ARCADE SURVIVAL</div></div></header>
+<main class="panel">
+<div class="stats"><div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>BEST</small><strong id="best">0</strong></div><div class="stat"><small>LEVEL</small><strong id="level">1</strong></div></div>
+<div class="controls hidden" style="margin:0 0 8px"><label>난이도 <select id="difficulty"><option value="normal">보통</option><option value="easy">쉬움</option><option value="hard">어려움</option><option value="hell">지옥</option></select></label><label>캐릭터 <select id="skin"><option value="cyan">기본</option><option value="lime">네온</option><option value="rose">핑크</option><option value="gold">골드</option></select></label><span id="bossStatus">보스: 1000점에서 등장</span></div><div class="stats"><div class="stat"><small>생존 시간</small><strong id="timeStat">0초</strong></div><div class="stat"><small>PERFECT</small><strong id="perfectStat">0</strong></div><div class="stat"><small>보스 방어</small><strong id="bossHitStat">0/10</strong></div></div><canvas id="game" width="520" height="620" aria-label="장애물 피하기 게임"></canvas>
+<div class="controls"><button class="secondary" id="leftBtn">◀ 왼쪽</button><button id="startBtn">게임 시작</button><button class="jump" id="jumpBtn">점프 ⤴</button><button class="shield" id="shieldBtn">방패 Q 🔒</button><button class="secondary" id="shockwaveBtn">충격파 R 🔒</button><button class="secondary" id="absorbBtn">흡수 C 🔒</button><button class="secondary" id="petSkillBtn" disabled>방구뿡 🔒</button><button class="secondary" id="rightBtn">오른쪽 ▶</button></div>
+<p class="hint">이동: ← → 또는 A / D · 점프: 스페이스바 / ↑ / W · 방패: Q · 충격파: R · 에너지 흡수: C<br>난이도별 장애물 속도·출현량·보스 공격 속도 차등 적용 · 200점부터 가시 지대, 600점부터 용암 지대<br>방패 10회 방어마다 골든갑옷 획득 (방패 강화 시 7회) · 패링 초월 시 투사체 반사 · 골든갑옷 초월은 패링 20회 후 Q로 발동<br>Perfect 방어는 +10점 · 랜덤 아이템 · 보스 출현 · 아슬아슬 회피 보너스</p>
+</main></div>
+<div class="overlay" id="overlay"><div class="setup" id="setupMenu">
+<div class="tag" style="text-align:center">ARCADE SURVIVAL · WORLD SELECT</div>
+<h2>은찬이의 재밌는게임</h2><p class="sub">출전 준비를 마치고 맵을 선택하세요!</p>
+<h3>① 맵 선택</h3>
+<div class="choice-row">
+<button class="choice selected" data-map="city" type="button"><div class="art" style="background:linear-gradient(145deg,#173c60,#10182d)">🌃</div><div class="desc"><b>네온 시티</b>도시의 밤 · 신스웨이브 음악</div></button>
+<button class="choice" data-map="volcano" type="button"><div class="art" style="background:linear-gradient(145deg,#7b241a,#ff7a24)">🌋</div><div class="desc"><b>화산 지대</b>용암 바닥 · 화산 테마 음악</div></button>
+</div>
+<h3>② 난이도</h3><select id="menuDifficulty"><optgroup label="일반 모드"><option value="easy">쉬움</option><option value="normal" selected>보통</option><option value="hard">어려움</option><option value="hell">지옥</option></optgroup><optgroup label="보스 모드 - 난이도 선택"><option value="boss_easy">보스 모드 · 쉬움</option><option value="boss_normal">보스 모드 · 보통</option><option value="boss_hard">보스 모드 · 어려움</option><option value="boss_hell">보스 모드 · 지옥</option></optgroup></select>
+<div class="economy-head"><span>🪙 보유 코인 <b id="coinBalance">0</b></span><span class="tiny">게임을 플레이해 코인을 모으세요!</span></div>
+<h3>③ 스킨 상점</h3><div class="shop-grid" id="skinShop"></div>
+<p class="tiny" id="skinUnlockNote">구매한 스킨은 영구 보관됩니다. 보유 스킨을 눌러 착용할 수 있어요.</p>
+<h3>④ 펫 상점</h3><p class="tiny">펫을 구매한 뒤 장착하세요. 장착한 펫은 게임 중 캐릭터를 따라다니며 고유 능력을 사용합니다.</p><div class="upgrade-list" id="petShop"></div>
+<h3>⑤ 스킬 상점</h3><p class="tiny">코인으로 스킬을 영구 해금하세요. 구매한 스킬은 매 게임 사용할 수 있어요.</p><div class="upgrade-list" id="skillShop"></div>
+<h3>⑥ 스킬 강화</h3><p class="tiny">먼저 해당 스킬을 구매해야 강화할 수 있어요.</p><div class="upgrade-list" id="skillUpgradeShop"></div><h3>⑦ 영구 능력치 업그레이드</h3><div class="upgrade-list" id="upgradeShop"></div>
+<button type="button" class="dev-entry" id="devModeBtn">🛠 개발자 모드 열기</button><div class="dev-panel hidden" id="devPanel"><h3>🛠 개발자 모드</h3><p class="dev-note">개발자 모드를 켜면 코인이 999,999개로 설정됩니다. 아래 버튼으로 스킬과 강화를 자유롭게 켜고 끌 수 있어요.</p><div class="dev-row"><span>보유 코인: 999,999</span><button type="button" id="devCoinsBtn">코인 충전</button></div><div id="devControls"></div><p class="dev-note"><b>초기화</b></p><div class="dev-reset-actions"><button type="button" id="devResetGame">게임 초기화</button><button type="button" id="devResetCoins">코인 초기화</button><button type="button" id="devResetRecord">기록 초기화</button></div></div>
+<select id="menuSkin" class="hidden"><option value="cyan">기본 블루</option><option value="lime">네온 그린</option><option value="rose">로즈 핑크</option><option value="gold">골드</option></select>
+<button class="start" id="menuStart">게임 시작하기 ▶</button>
+<p class="tiny">이동 ← → / A·D · 점프 SPACE · 방패 Q</p>
+</div>
+<div class="modal legacy-modal hidden" id="resultMenu"><div class="tag">ARCADE SURVIVAL</div><h2 id="modalTitle">GAME OVER</h2><p id="modalText"></p><div class="big" id="finalScore">0점</div><button id="modalBtn">설정으로 돌아가기</button></div>
+</div>
+<script>
+(()=>{
+ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+ const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),levelEl=document.getElementById('level');
+ const overlay=document.getElementById('overlay'),modalTitle=document.getElementById('modalTitle'),modalText=document.getElementById('modalText'),finalScore=document.getElementById('finalScore'),modalBtn=document.getElementById('modalBtn'),startBtn=document.getElementById('startBtn');
+ const W=canvas.width,H=canvas.height,GROUND=H-22;
+ let best=Number(localStorage.getItem('dodgeBest')||0),
+  coins=Number(localStorage.getItem('dodgeCoins')||0),
+  ownedSkins=JSON.parse(localStorage.getItem('dodgeOwnedSkins')||'["cyan"]'),
+  ownedSkills=JSON.parse(localStorage.getItem('dodgeOwnedSkills')||'[]'),
+  ownedPets=JSON.parse(localStorage.getItem('dodgeOwnedPets')||'[]'),equippedPet=localStorage.getItem('dodgeEquippedPet')||'',
+  petUpgrades=JSON.parse(localStorage.getItem('dodgePetUpgrades')||'{"dog":0,"eunchan":0,"ultra":0}'),
+  upgrades=JSON.parse(localStorage.getItem('dodgeUpgrades')||'{"speed":0,"jump":0,"shield":0,"items":0}'),
+  shieldSkillLevel=Number(localStorage.getItem('dodgeShieldSkillLevel')||0),parryLevel=Number(localStorage.getItem('dodgeParryLevel')||0),transcendLevel=Number(localStorage.getItem('dodgeTranscendLevel')||0),transcendParries=0,transcendTime=0,shockwaveLevel=Number(localStorage.getItem('dodgeShockwaveLevel')||0),energyAbsorbLevel=Number(localStorage.getItem('dodgeEnergyAbsorbLevel')||0),
+  runCoins=0,pickupCoins=0,player,obstacles,spikes,pickups,boss,score,elapsed,spawnTimer,running,lastTime,nextSpikeIn,spikeWarning,shieldTime,shieldCooldown,shieldBlocks,goldReady,goldArmorTime,shieldActivatedAt,perfectTimer,slowTime,doubleTime,pickupTimer,bossTimer,bossShotTimer,nearMisses;
+ let reflectedShots=[],parryEffects=[],magnetTime=0,energyPullTime=0,lavaStage=false,selectedMap="city",devModeOpen=false;
+ let petAbsorbCooldown=18,petSkillCooldown=0,petActionTime=0,petGasTime=0,petAbsorbFlash=0,petClearPending=false,petSuctionTime=0,petImpactTime=0,petClearTime=0,petGasParticles=[];
+ // 방패 강화 구매 여부에 따라 골든방패 획득 조건을 구분합니다.
+ const goldenShieldThreshold=()=>shieldSkillLevel>=1?7:10;
+ let shockwaveCooldown=0,absorbCooldown=0,absorptionTime=0,shockwaveTime=0,shockwaveHits=0,perfectPassiveFlash=0;
+ let audioCtx=null,musicTimer=null,musicStep=0,musicNodes=[]; let bossBalls=[],bossHits=0,bossFireTimer=0,bossType=0,bossRage=false,perfectCount=0,bossDodges=0,skin=localStorage.getItem("dodgeEquippedSkin")||"cyan",difficulty="normal",bossMode=false,bossStage=0,bossMaxHp=10,bossLaser=null,bossLaserCooldown=0,bossPatternIndex=0,unblockableAtOne=false,unblockableSpawned=false,achievements=new Set(),flash=0,goldenUses=0,shieldCooldownMax=5;
+ let keys={left:false,right:false},pointerX=null;
+ bestEl.textContent=best;
+
+ function startMusic(){
+  if(musicTimer)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{
+   audioCtx=audioCtx||new AC();
+   if(audioCtx.state==='suspended')audioCtx.resume();
+   const master=audioCtx.createGain();master.gain.value=.78;master.connect(audioCtx.destination);musicNodes.push(master);
+   const comp=audioCtx.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=18;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.18;
+   master.disconnect();master.connect(comp);comp.connect(audioCtx.destination);
+   let step=0;
+   const lavaMusic=(selectedMap==="volcano"||lavaStage);
+   const lead=lavaMusic
+    ?[196,233.08,261.63,196,174.61,207.65,233.08,155.56,196,261.63,293.66,233.08,174.61,207.65,261.63,155.56]
+    :[440,440,523.25,659.25,587.33,523.25,493.88,392,440,523.25,587.33,783.99,698.46,659.25,587.33,493.88];
+   const bass=lavaMusic?[65.41,65.41,77.78,58.27,73.42,73.42,87.31,58.27]:[110,110,146.83,110,98,98,130.81,98];
+   function note(freq,t,dur,wave,vol,detune=0){
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+    o.type=wave;o.frequency.setValueAtTime(freq,t);o.detune.value=detune;
+    f.type='lowpass';f.frequency.value=wave==='sawtooth'?3200:5200;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.025);
+   }
+   function kick(t){
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';
+    o.frequency.setValueAtTime(155,t);o.frequency.exponentialRampToValueAtTime(43,t+.17);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.42,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.19);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+.2);
+   }
+   function snare(t){
+    const n=audioCtx.createBufferSource(),buf=audioCtx.createBuffer(1,audioCtx.sampleRate*.12,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+    n.buffer=buf;const f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();f.type='highpass';f.frequency.value=1200;
+    g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+.13);
+   }
+   function hat(t){
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.value=8200;
+    g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.035);o.connect(g);g.connect(master);o.start(t);o.stop(t+.04);
+   }
+   function tick(){
+    if(!audioCtx||audioCtx.state!=='running')return;
+    const t=audioCtx.currentTime,n=step++;
+    note(lead[n%lead.length],t,.19,'sawtooth',.105);
+    if(n%2===0)note(bass[Math.floor(n/2)%bass.length],t,.27,'triangle',.19);
+    if(n%4===0)kick(t);if(n%4===2)snare(t);if(n%2===1)hat(t);
+    if(n%8===6)note(lead[(n+3)%lead.length]*2,t,.09,'square',.045);
+   }
+   tick();musicTimer=setInterval(tick,lavaMusic?185:150);
+  }catch(e){stopMusic();}
+ }
+ function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(audioCtx){musicNodes.forEach(n=>{try{n.disconnect();}catch(e){}});musicNodes=[];}}
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function reset(){
+  difficulty=document.getElementById("menuDifficulty").value;bossMode=difficulty.startsWith("boss_");if(bossMode){difficulty=difficulty.slice(5);}bossStage=({easy:0,normal:1,hard:2,hell:3}[difficulty]??0);bossMaxHp=({easy:10,normal:15,hard:20,hell:35}[difficulty]||10);bossLaser=null;bossLaserCooldown=rand(7,11);bossPatternIndex=0;unblockableAtOne=false;unblockableSpawned=false;
+  skin=document.getElementById("menuSkin").value;
+  player={x:W/2-16,baseY:H-72,y:H-72,w:32,h:32,speed:360*(1+upgrades.speed*.055)*(equippedPet==='dog'?(petUpgrades.dog>=1?1.30:1.15):1),jumpTime:0,jumpDuration:.72,jumpHeight:112*(1+upgrades.jump*.07),jumpCooldown:.12};
+  obstacles=[];spikes=[];pickups=[];reflectedShots=[];parryEffects=[];boss=null;bossBalls=[];bossHits=0;bossMaxHp=({easy:10,normal:15,hard:20,hell:35}[difficulty]||10);bossLaser=null;bossLaserCooldown=rand(7,11);bossFireTimer=bossMode?.55:rand(5,15)*({easy:1.45,normal:1,hard:.78,hell:.58}[difficulty]);bossType=0;bossRage=false;perfectCount=0;bossDodges=0;achievements=new Set();goldenUses=0;shieldCooldownMax=5;transcendParries=0;transcendTime=0;magnetTime=0;energyPullTime=0;petAbsorbCooldown=(equippedPet==='eunchan'&&petUpgrades.eunchan>=1?10:18);petSkillCooldown=0;petActionTime=0;petGasTime=0;petAbsorbFlash=0;petClearPending=false;petSuctionTime=0;petClearTime=0;petGasParticles=[];shockwaveCooldown=0;absorbCooldown=0;absorptionTime=0;shockwaveTime=0;shockwaveHits=0;perfectPassiveFlash=0;lavaStage=(selectedMap==="volcano");score=0;runCoins=0;pickupCoins=0;elapsed=0;spawnTimer=0;pickupTimer=8;bossTimer=999999;bossShotTimer=0;slowTime=0;doubleTime=0;nearMisses=0;running=true;lastTime=performance.now();nextSpikeIn=rand(10,15)*({easy:1.35,normal:1,hard:.78,hell:.58}[difficulty]);spikeWarning='';shieldTime=0;shieldCooldown=0;shieldBlocks=0;goldReady=false;goldArmorTime=0;shieldActivatedAt=0;perfectTimer=0;pointerX=null;keys.left=false;keys.right=false;
+  document.getElementById('shockwaveBtn').style.display=bossMode?'none':'';document.getElementById('absorbBtn').style.display=bossMode?'none':'';document.getElementById('petSkillBtn').style.display=bossMode?'none':'';document.getElementById('jumpBtn').style.display=bossMode?'none':'';goldReady=false;goldArmorTime=0;shieldBlocks=0;scoreEl.textContent='0';levelEl.textContent='1';overlay.classList.add('hidden');startMusic();requestAnimationFrame(loop);
+ }
+ function endGame(reason){
+  if(!running)return;running=false;stopMusic();const points=Math.floor(score);
+  if(points>best){best=points;localStorage.setItem('dodgeBest',String(best));bestEl.textContent=best;}
+  runCoins=pickupCoins+Math.floor(points/18)+Math.floor(elapsed/6)+(boss===null&&points>=1000?35:0);
+  coins+=runCoins;saveEconomy();showCoinGain(runCoins);
+  modalTitle.textContent='GAME OVER';modalText.textContent=(reason||'장애물에 부딪혔어요. 다시 도전해 보세요!')+' · 획득 코인 '+runCoins+'개';finalScore.textContent=points+'점';modalBtn.textContent='맵·설정 다시 선택';document.getElementById("setupMenu").classList.add("hidden");document.getElementById("resultMenu").classList.remove("hidden");overlay.classList.remove('hidden');
+ }
+ function finishBossMode(reward){
+  if(!running)return;running=false;stopMusic();
+  modalTitle.textContent='BOSS CLEAR!';
+  modalText.textContent='선택한 난이도의 보스를 처치했어요! · 보상 '+reward.toLocaleString('ko-KR')+'코인 획득';
+  finalScore.textContent=Math.floor(score)+'점';
+  modalBtn.textContent='다른 난이도 선택';
+  document.getElementById('setupMenu').classList.add('hidden');
+  document.getElementById('resultMenu').classList.remove('hidden');
+  overlay.classList.remove('hidden');
+ }
+ function spawnObstacle(){const size=26+Math.random()*27;const d={easy:.78,normal:1,hard:1.28,hell:1.58}[difficulty];obstacles.push({x:12+Math.random()*(W-size-24),y:-size,w:size,h:size,speed:(175+Math.min(elapsed*8,210)+Math.random()*65)*d,drift:rand(-17.5,17.5)*d,angle:rand(0,Math.PI*2),spin:rand(-2.8,2.8),color:Math.random()<.22?'#ff9f43':'#ff304f'});}
+ // 한 번의 출현 묶음에 점수 100점마다 장애물이 하나씩 추가됩니다.
+ function spawnWave(){const base=1+Math.floor(score/300),extra={easy:0,normal:0,hard:1,hell:2}[difficulty];const count=Math.min(7,base+extra);for(let i=0;i<count;i++){setTimeout(()=>{if(running)spawnObstacle();},i*({easy:170,normal:115,hard:85,hell:55}[difficulty]));}}
+
+ function spawnPickup(){
+  const roll=Math.random()*8;
+  const type=roll<4?'coin':(['slow','double','shield','magnet'][Math.floor(roll-4)]);
+  pickups.push({x:24+Math.random()*(W-48),y:-24,r:15,type,spin:0});
+ }
+ function achievement(n){if(achievements.has(n))return;achievements.add(n);document.getElementById('bossStatus').textContent='업적 달성: '+n;}
+ function fireBoss(type){
+  const cx=boss.x+boss.w/2,cy=boss.y+boss.h,angle=Math.atan2(player.y+player.h/2-cy,player.x+player.w/2-cx);
+  // normal은 회피/일반 방어, damage는 방패로 막으면 보스에게 피해, unblockable은 회색 방어 불가 공격
+  const kind=type===1?'damage':type===3?'unblockable':'normal';
+  const add=(a,v=220,r=23,k=kind)=>bossBalls.push({x:cx-r/2,y:cy,w:r,h:r,vx:Math.cos(a)*v,vy:Math.sin(a)*v,kind:k});
+  if(type===0)add(angle,255,25,'normal');
+  else if(type===1)for(let i=-2;i<=2;i++)add(angle+i*.22,235,22,'damage');
+  else if(type===2)for(let i=0;i<12;i++)add(i*Math.PI/6,185,20,'normal');
+  else if(type===3)for(let i=-1;i<=1;i++)add(angle+i*.1,325,29,'unblockable');
+  else if(type===4)for(let i=0;i<7;i++)add(Math.PI/2+(i-3)*.18,205,22,'normal');
+  else {const n=5+(type%8),spread=.18+(type%5)*.055,kind=(type%4===0?'damage':'normal');for(let i=0;i<n;i++)add(angle+(i-(n-1)/2)*spread,190+(type%4)*28,18+(type%3)*3,kind);} 
+ }
+ function updateBoss(dt){
+  if(!boss&&(bossMode||score>=1000)&&bossHits<bossMaxHp){boss={x:W/2-58,y:42,w:116,bossStage:bossMode?bossStage:({easy:0,normal:1,hard:2,hell:3}[difficulty]||0),h:62,flash:0};bossFireTimer=bossMode?.55:.8;unblockableSpawned=false;unblockableAtOne=false;bossPatternIndex=0;bossLaser=null;document.getElementById('bossStatus').textContent='보스 등장! 방패와 패링만 사용할 수 있어! 파란 공격을 막아 반격해!';}
+  if(!boss)return;
+  boss.x=W/2-boss.w/2+Math.sin(elapsed*(1.55+bossStage*.16))*135;
+  const stage=bossMode?bossStage:({easy:0,normal:1,hard:2,hell:3}[difficulty]||0);
+  const patterns=stage===0?5:stage===1?5:stage===2?33:100;
+  const simultaneous=stage===2?5:stage===3?10:1;
+  bossFireTimer-=dt;
+  if(bossFireTimer<=0){
+   if(bossMode&&bossHits===bossMaxHp-1&&!unblockableAtOne){fireBoss(3);unblockableAtOne=true;}
+   else if(bossMode&&!unblockableSpawned){fireBoss(3);unblockableSpawned=true;}
+   else {
+    for(let n=0;n<simultaneous;n++){
+     const pattern=stage<=1?(bossPatternIndex%5):((bossPatternIndex*7+n*11+Math.floor(Math.random()*patterns))%patterns);
+     fireBoss(pattern%5===0?0:pattern%5===1?1:pattern%5===2?2:pattern%5===3?4:5+pattern);
+    }
+    bossPatternIndex=(bossPatternIndex+1)%patterns;
+    if(Math.random()<([.42,.58,.72,.84][stage]||.42))fireBoss(1);
+    if(bossMode&&Math.random()<.08)fireBoss(3);
+   }
+   bossFireTimer=rand(stage>=3?.75:stage>=2?1.0:stage===1?1.35:2.7,stage>=3?1.35:stage>=2?1.7:stage===1?2.1:4.4);
+  }
+  if(stage>=2){
+   bossLaserCooldown-=dt;
+   if(!bossLaser&&bossLaserCooldown<=0){bossLaser={x:rand(48,W-48),warning:2,active:0,fired:false};bossLaserCooldown=rand(stage===3?4:7,stage===3?7:11);}
+   if(bossLaser){if(bossLaser.warning>0){bossLaser.warning=Math.max(0,bossLaser.warning-dt);if(bossLaser.warning===0&&!bossLaser.fired){bossLaser.active=.55;bossLaser.fired=true;}}else if(bossLaser.fired){bossLaser.active=Math.max(0,bossLaser.active-dt);if(bossLaser.active<=0)bossLaser=null;}}
+  }
+ }
+ function drawBoss(){
+  if(!boss)return;const stage=boss.bossStage||0;ctx.save();const colors=['#7d173b','#64152f','#40152e','#211126'];const glows=['#ff5578','#ff315d','#d62967','#9d35ff'];ctx.shadowColor=glows[stage];ctx.shadowBlur=28+stage*10;ctx.fillStyle=colors[stage];ctx.strokeStyle=glows[stage];ctx.lineWidth=3+stage;
+  ctx.beginPath();ctx.moveTo(boss.x+8,boss.y+10);ctx.lineTo(boss.x+26,boss.y-8-stage*5);ctx.lineTo(boss.x+48,boss.y+2);ctx.lineTo(boss.x+70,boss.y-8-stage*5);ctx.lineTo(boss.x+88,boss.y+10);if(stage>=1){ctx.lineTo(boss.x+boss.w+8,boss.y+20);ctx.lineTo(boss.x+boss.w-8,boss.y+42);}else ctx.lineTo(boss.x+boss.w,boss.y+35);ctx.lineTo(boss.x+boss.w-20,boss.y+boss.h);ctx.lineTo(boss.x+20,boss.y+boss.h);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle=stage>=2?'#ff2020':'#ffe36b';ctx.shadowColor=ctx.fillStyle;ctx.fillRect(boss.x+31,boss.y+25,13,9);ctx.fillRect(boss.x+72,boss.y+25,13,9);
+  if(stage>=2){ctx.strokeStyle=glows[stage];ctx.lineWidth=5;for(let j=0;j<stage+1;j++){ctx.beginPath();ctx.moveTo(boss.x+18+j*8,boss.y+4);ctx.lineTo(boss.x+4+j*8,boss.y-18-j*3);ctx.stroke();}}
+  ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(['BOSS · EASY','BOSS · NORMAL','BOSS · HARD','BOSS · HELL'][stage],W/2,boss.y-14);ctx.fillStyle='#ff4d75';ctx.fillRect(W/2-70,boss.y+boss.h+8,140*(1-bossHits/bossMaxHp),8);ctx.fillStyle='#fff';ctx.fillText('HP '+Math.max(0,bossMaxHp-bossHits)+'/'+bossMaxHp,W/2,boss.y+boss.h+29);ctx.restore();
+  if(bossLaser){ctx.save();ctx.lineWidth=bossLaser.warning>0?3:Math.max(14,W*.045);ctx.strokeStyle=bossLaser.warning>0?'rgba(255,70,70,.8)':'rgba(255,35,35,.9)';ctx.shadowColor='#ff2525';ctx.shadowBlur=24;ctx.setLineDash(bossLaser.warning>0?[10,8]:[]);ctx.beginPath();ctx.moveTo(bossLaser.x,0);ctx.lineTo(bossLaser.x,H);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#fff';ctx.font='bold 15px sans-serif';ctx.textAlign='center';if(bossLaser.warning>0)ctx.fillText('LASER '+bossLaser.warning.toFixed(1)+'초 후 발사!',bossLaser.x,GROUND-35);ctx.restore();}
+ }
+ function drawReflectedShots(){
+  for(const r of reflectedShots){
+   ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(r.x+r.w/2,r.y+r.h/2);
+   ctx.shadowColor=r.gold?'#ffd43b':'#39efff';ctx.shadowBlur=r.gold?42:30;
+   const ww=Math.max(10,r.w*.72),hh=Math.max(24,r.h*1.8);
+   ctx.fillStyle=r.gold?'#ffd43b':'#42eaff';ctx.beginPath();ctx.moveTo(0,-hh*.72);ctx.lineTo(ww*.58,-hh*.12);ctx.lineTo(ww*.28,hh*.5);ctx.lineTo(0,hh*.32);ctx.lineTo(-ww*.28,hh*.5);ctx.lineTo(-ww*.58,-hh*.12);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+   ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(0,0,ww*.16,hh*.35,0,0,Math.PI*2);ctx.fill();
+   ctx.restore();
+  }
+  for(const e of parryEffects){
+   const p=1-e.life/e.max;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.max(0,e.life/e.max);
+   ctx.strokeStyle=e.gold?'#ffd43b':'#72f6ff';ctx.shadowColor=e.gold?'#ffbd22':'#26dfff';ctx.shadowBlur=e.gold?42:28;ctx.lineWidth=5*(1-p)+1;
+   ctx.beginPath();ctx.arc(e.x,e.y,12+p*48,0,Math.PI*2);ctx.stroke();
+   for(let k=0;k<8;k++){const a=k*Math.PI/4;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x+Math.cos(a)*(12+p*18),e.y+Math.sin(a)*(12+p*18));ctx.lineTo(e.x+Math.cos(a)*(28+p*45),e.y+Math.sin(a)*(28+p*45));ctx.stroke();}
+   ctx.restore();
+  }
+ }
+ function drawBossBalls(){for(const o of bossBalls){const k=o.kind||'normal';const color=k==='unblockable'?'#aeb5c0':k==='damage'?'#38e8ff':'#ffcf4a';ctx.save();ctx.translate(o.x+o.w/2,o.y+o.h/2);ctx.shadowColor=color;ctx.shadowBlur=k==='unblockable'?22:18;ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,0,o.w/2,0,Math.PI*2);ctx.fill();ctx.strokeStyle=k==='unblockable'?'#f1f3f6':k==='damage'?'#d8fbff':'#fff2ae';ctx.lineWidth=k==='unblockable'?3:2;ctx.stroke();ctx.fillStyle=k==='unblockable'?'#202630':k==='damage'?'#063747':'#4a2600';ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(k==='unblockable'?'NO':k==='damage'?'DMG':'HIT',0,1);ctx.restore();}}
+ function drawPickups(){
+  for(const p of pickups){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.spin);ctx.shadowBlur=18;ctx.shadowColor=p.type==='slow'?'#62e9ff':p.type==='double'?'#ffe16b':p.type==='magnet'?'#ff6b9d':p.type==='coin'?'#ffd34d':'#b98cff';
+   ctx.fillStyle=p.type==='slow'?'#39c9e8':p.type==='double'?'#ffc83d':p.type==='magnet'?'#ff6b9d':p.type==='coin'?'#ffd34d':'#a78bfa';ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#101b2c';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.type==='slow'?'Ⅱ':p.type==='double'?'×2':p.type==='magnet'?'M':p.type==='coin'?'₊':'+',0,1);ctx.restore();}
+ }
+ function playJumpSound(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{
+   audioCtx=audioCtx||new AC();
+   if(audioCtx.state==='suspended')audioCtx.resume();
+   const t=audioCtx.currentTime;
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+   osc.type='triangle';osc.frequency.setValueAtTime(260,t);osc.frequency.exponentialRampToValueAtTime(640,t+.11);osc.frequency.exponentialRampToValueAtTime(430,t+.19);
+   filter.type='lowpass';filter.frequency.setValueAtTime(2200,t);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.16,t+.018);gain.gain.exponentialRampToValueAtTime(.0001,t+.21);
+   osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.22);
+  }catch(e){}
+ }
+ function playFartSound(){
+  // 실제 녹음 효과음에 짧은 저음 임팩트를 겹쳐 스킬 발동감을 강화합니다.
+  try{
+   const fart=new Audio('https://bigsoundbank.com/UPLOAD/mp3/1031.mp3');
+   fart.preload='auto';fart.volume=1.0;fart.playbackRate=0.88;
+   const p=fart.play();if(p&&p.catch)p.catch(()=>{});
+  }catch(e){}
+  playFartImpact();
+ }
+ function playFartImpact(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{
+   audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();
+   const t=audioCtx.currentTime;
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+   osc.type='sine';osc.frequency.setValueAtTime(105,t);osc.frequency.exponentialRampToValueAtTime(42,t+.22);
+   filter.type='lowpass';filter.frequency.value=170;
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.48,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+.34);
+   osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.36);
+   const n=Math.floor(audioCtx.sampleRate*.11),buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate),data=buf.getChannelData(0);
+   for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+   const src=audioCtx.createBufferSource(),bp=audioCtx.createBiquadFilter(),ng=audioCtx.createGain();src.buffer=buf;bp.type='lowpass';bp.frequency.value=850;
+   ng.gain.setValueAtTime(.0001,t);ng.gain.exponentialRampToValueAtTime(.20,t+.006);ng.gain.exponentialRampToValueAtTime(.0001,t+.12);
+   src.connect(bp);bp.connect(ng);ng.connect(audioCtx.destination);src.start(t);
+  }catch(e){}
+ }
+
+ function playPetEatSound(){
+  // 2번 펫의 흡수 발동음: 빨아들이는 후루룩 소리 뒤에 꿀꺽하는 저음
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{
+   audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();
+   const t=audioCtx.currentTime;
+   // 공기가 빨려 들어가는 짧은 소용돌이 노이즈
+   const len=Math.floor(audioCtx.sampleRate*.48),buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),data=buf.getChannelData(0);
+   for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/len,.7);
+   const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+   src.buffer=buf;filter.type='bandpass';filter.frequency.setValueAtTime(1500,t);filter.frequency.exponentialRampToValueAtTime(260,t+.43);filter.Q.setValueAtTime(.8,t);filter.Q.linearRampToValueAtTime(2.2,t+.43);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.62,t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+.47);
+   src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start(t);src.stop(t+.49);
+   // 마지막에 꿀꺽! 하는 둥근 저음과 작은 물방울 톤
+   const gulp=audioCtx.createOscillator(),gg=audioCtx.createGain(),gf=audioCtx.createBiquadFilter();
+   gulp.type='sine';gulp.frequency.setValueAtTime(230,t+.34);gulp.frequency.exponentialRampToValueAtTime(78,t+.62);
+   gf.type='lowpass';gf.frequency.value=520;
+   gg.gain.setValueAtTime(.0001,t+.34);gg.gain.exponentialRampToValueAtTime(.78,t+.38);gg.gain.exponentialRampToValueAtTime(.0001,t+.66);
+   gulp.connect(gf);gf.connect(gg);gg.connect(audioCtx.destination);gulp.start(t+.34);gulp.stop(t+.68);
+   const pop=audioCtx.createOscillator(),pg=audioCtx.createGain();pop.type='triangle';pop.frequency.setValueAtTime(460,t+.52);pop.frequency.exponentialRampToValueAtTime(170,t+.68);
+   pg.gain.setValueAtTime(.0001,t+.52);pg.gain.exponentialRampToValueAtTime(.28,t+.54);pg.gain.exponentialRampToValueAtTime(.0001,t+.70);
+   pop.connect(pg);pg.connect(audioCtx.destination);pop.start(t+.52);pop.stop(t+.72);
+  }catch(e){}
+ }
+
+ function playGameSfx(kind){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{
+   audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();
+   const t=audioCtx.currentTime;
+   const tone=(freq,endFreq,delay,duration,type,volume)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t+delay);o.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),t+delay+duration);g.gain.setValueAtTime(.0001,t+delay);g.gain.exponentialRampToValueAtTime(volume,t+delay+.012);g.gain.exponentialRampToValueAtTime(.0001,t+delay+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t+delay);o.stop(t+delay+duration+.02);};
+   const metalHit=(delay,duration,volume,bright=1)=>{
+    const length=Math.max(1,Math.floor(audioCtx.sampleRate*duration));
+    const buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++){const fade=Math.pow(1-i/length,2.2);data[i]=(Math.random()*2-1)*fade;}
+    const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+    src.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime( bright?3400:1250,t+delay);filter.Q.value=bright?1.8:.8;
+    gain.gain.setValueAtTime(.0001,t+delay);gain.gain.exponentialRampToValueAtTime(volume,t+delay+.004);gain.gain.exponentialRampToValueAtTime(.0001,t+delay+duration);
+    src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start(t+delay);src.stop(t+delay+duration);
+   };
+   if(kind==='shockwave'){
+    tone(1450,260,0,.24,'sawtooth',.13);tone(2100,420,.025,.30,'square',.10);tone(900,180,.07,.34,'sine',.12);
+   }else if(kind==='shield'){
+    // 묵직한 방패 충돌음 + 금속 울림
+    tone(185,72,0,.24,'sawtooth',.30);tone(760,390,.008,.34,'triangle',.25);tone(2450,1250,.012,.26,'sine',.18);
+    metalHit(0,.22,.34,1);metalHit(.018,.28,.20,0);
+   }else if(kind==='parry'){
+    // 칼날끼리 강하게 부딪히는 날카로운 금속성 챙!
+    tone(1450,520,0,.19,'sawtooth',.28);tone(2850,1650,.006,.26,'square',.23);tone(980,420,.018,.30,'triangle',.22);
+    metalHit(0,.30,.48,1);metalHit(.012,.34,.25,0);
+   }else if(kind==='gold'){
+    // 골든갑옷: 웅장한 저음 충격 + 금속성 장착음 + 밝은 에너지 울림
+    tone(82,34,0,.72,'sawtooth',.48);tone(125,48,.025,.62,'triangle',.38);
+    tone(330,92,.04,.58,'sawtooth',.24);tone(620,145,.08,.62,'triangle',.30);
+    tone(980,2450,.12,.62,'sine',.30);tone(1550,3200,.28,.72,'sine',.27);tone(2200,3900,.48,.78,'triangle',.23);
+    metalHit(.035,.48,.34,0);metalHit(.16,.62,.22,1);
+   }
+  }catch(e){}
+ }
+ function startJump(){if(!running||bossMode||player.jumpTime>0||player.jumpCooldown>0)return;player.jumpTime=player.jumpDuration;player.jumpCooldown=.12;playJumpSound();}
+ function activatePetSkill(){
+  if(!running||bossMode||equippedPet!=='ultra'||petSkillCooldown>0)return;
+  const petLevel=petUpgrades.ultra||0;
+  petSkillCooldown=[40,30,25,22][petLevel];petActionTime=1.65;petGasTime=0;petClearTime=0;petGasParticles=[];petClearPending=true;
+  playGameSfx('shockwave');
+ }
+ function activateShield(){
+  if(!running||!ownedSkills.includes('shield')||goldArmorTime>0||transcendTime>0)return;
+  // 초월 구매 후에는 일반 골든갑옷 대신 패링 20회 충전으로 초월만 발동합니다.
+  if(transcendLevel>=1&&transcendParries>=20){transcendParries=0;transcendTime=5;goldReady=false;goldArmorTime=0;shieldBlocks=0;shieldTime=0;shieldCooldown=0;playGameSfx('gold');return;}
+  if(shieldCooldown>0)return;
+  if(transcendLevel<1&&!bossMode&&goldReady){
+   goldReady=false;shieldBlocks=0;goldArmorTime=3;playGameSfx('gold');goldenUses++;if(goldenUses>=3)achievement("골든갑옷 3회 사용");shieldTime=0;shieldCooldown=0;
+   return;
+  }
+  shieldTime=1+upgrades.shield*.14;shieldCooldown=boss?2:shieldCooldownMax;shieldActivatedAt=performance.now();playGameSfx('shield');
+ }
+ function activateShockwave(){
+  if(!running||bossMode||!ownedSkills.includes('shockwave')||shockwaveCooldown>0)return;
+  shockwaveCooldown=shockwaveLevel>=1?8:12;shockwaveTime=shockwaveLevel>=2?1.05:.72;playGameSfx('shockwave');
+  const cx=player.x+player.w/2,cy=player.y+player.h/2;
+  let removed=0,removedProjectiles=0;
+  if(shockwaveLevel>=2){
+   // 2단계: 플레이어 중심의 좌우 4칸 폭, 화면 위쪽까지 세로로 쓸어내는 초광역 파동
+   const halfWidth=4*32;
+   for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(o.y+o.h>=0&&o.y<cy&&o.x+o.w>cx-halfWidth&&o.x<cx+halfWidth){obstacles.splice(i,1);removed++;}}
+   
+  for(let i=bossBalls.length-1;i>=0;i--){const o=bossBalls[i];if(o.y+o.h>=0&&o.y<cy&&o.x+o.w>cx-halfWidth&&o.x<cx+halfWidth){bossBalls.splice(i,1);removed++;removedProjectiles++;}}
+   flash=.48;
+  }else{
+   const radius=shockwaveLevel>=1?285:245;
+   for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(Math.hypot(o.x+o.w/2-cx,o.y+o.h/2-cy)<radius){obstacles.splice(i,1);removed++;}}
+   
+  for(let i=bossBalls.length-1;i>=0;i--){const o=bossBalls[i];if(Math.hypot(o.x+o.w/2-cx,o.y+o.h/2-cy)<radius+25){bossBalls.splice(i,1);removed++;removedProjectiles++;}}
+   flash=.25;
+  }
+  if(removed>0)score+=Array.from({length:removed},()=>1+Math.floor(Math.random()*5)).reduce((a,b)=>a+b,0);
+  // 충격파로 제거한 적 투사체는 개당 정확히 1코인 지급
+  if(removedProjectiles>0){const bonus=removedProjectiles;coins+=bonus;pickupCoins+=bonus;saveEconomy();showCoinGain(bonus);}
+  shockwaveHits=removed;
+ }
+ function playAbsorbSound(){
+  // 에너지 흡수 발동 시 짧고 힘찬 '야르!' 음성 효과
+  try{
+   if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const shout=new SpeechSynthesisUtterance('야르!');
+    shout.lang='ko-KR';shout.rate=1.12;shout.pitch=1.45;shout.volume=1;
+    window.speechSynthesis.speak(shout);
+   }
+  }catch(e){}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{
+   audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();
+   const t=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+   osc.type='sawtooth';osc.frequency.setValueAtTime(520,t);osc.frequency.exponentialRampToValueAtTime(920,t+.09);osc.frequency.exponentialRampToValueAtTime(360,t+.28);
+   filter.type='bandpass';filter.frequency.setValueAtTime(1150,t);filter.Q.value=.8;
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.10,t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+.32);
+   osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.33);
+  }catch(e){}
+ }
+ function activateAbsorb(){
+  if(!running||bossMode||!ownedSkills.includes('absorb')||absorbCooldown>0)return;
+  absorptionTime=8;absorbCooldown=20;if(energyAbsorbLevel>=1)energyPullTime=2.2;playAbsorbSound();
+ }
+ function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+ function createSpike(){const width=(lavaStage?150:118)+Math.random()*(lavaStage?70:42);spikes.push({x:rand(12,W-width-12),w:width,phase:'warning',timer:2.0,height:82,type:lavaStage?'lava':'spike'});}
+ function updateSpikes(dt){
+  lavaStage=(selectedMap==="volcano"||score>=600);
+  if(score>=(selectedMap==="volcano"?0:200)){
+   nextSpikeIn-=dt;
+   if(nextSpikeIn<=0&&!spikes.some(s=>s.phase!=='done')){createSpike();nextSpikeIn=rand(10,15)*({easy:1.35,normal:1,hard:.78,hell:.58,boss:1}[difficulty]);}
+  }
+  for(let i=spikes.length-1;i>=0;i--){const s=spikes[i];s.timer-=dt;
+   if(s.phase==='warning'&&s.timer<=0){s.phase='rising';s.timer=.24;}
+   else if(s.phase==='rising'){s.height=82*(1-Math.max(0,s.timer)/.24);if(s.timer<=0){s.phase='active';s.timer=.95;s.height=82;}}
+   else if(s.phase==='active'&&s.timer<=0){s.phase='retract';s.timer=.42;}
+   else if(s.phase==='retract'){s.height=82*Math.max(0,s.timer)/.42;if(s.timer<=0){s.phase='done';}}
+   if(s.phase==='done')spikes.splice(i,1);
+  }
+ }
+ function drawSpike(s){
+  if(s.type==='lava'){
+   if(s.phase==='warning'){const pulse=.35+.35*Math.sin(performance.now()/90);ctx.fillStyle=`rgba(255,90,20,${pulse})`;ctx.fillRect(s.x,GROUND-8,s.w,8);ctx.fillStyle='#ffd36b';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText('용암 분출 경고!',s.x+s.w/2,GROUND-17);return;}
+   const h=s.height;if(h<=0)return;ctx.save();ctx.shadowColor='#ff4b00';ctx.shadowBlur=28;const grad=ctx.createLinearGradient(0,GROUND-h,0,GROUND);grad.addColorStop(0,'#fff06a');grad.addColorStop(.28,'#ff8a24');grad.addColorStop(1,'#d51d16');ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(s.x,GROUND);ctx.lineTo(s.x+8,GROUND-h*.55);ctx.lineTo(s.x+s.w*.22,GROUND-h);ctx.lineTo(s.x+s.w*.36,GROUND-h*.62);ctx.lineTo(s.x+s.w*.52,GROUND-h*.94);ctx.lineTo(s.x+s.w*.7,GROUND-h*.58);ctx.lineTo(s.x+s.w*.88,GROUND-h*.86);ctx.lineTo(s.x+s.w,GROUND-h*.45);ctx.lineTo(s.x+s.w,GROUND);ctx.closePath();ctx.fill();ctx.restore();return;
+  }
+  if(s.phase==='warning'){
+   const pulse = .45 + .45 * Math.sin(performance.now()/105);
+   ctx.save();
+   ctx.shadowColor='#ff304f';ctx.shadowBlur=18;
+   ctx.fillStyle=`rgba(255,45,70,${pulse})`;
+   ctx.fillRect(s.x,GROUND-9,s.w,9);
+   ctx.restore();
+   ctx.fillStyle='#ff5268';ctx.font='bold 14px sans-serif';ctx.textAlign='center';
+   ctx.fillText('위험!',s.x+s.w/2,GROUND-17);
+   return;
+  }
+  const h=s.height;if(h<=0)return;const n=Math.max(2,Math.floor(s.w/18)),sw=s.w/n;
+  ctx.save();ctx.shadowColor='#ff405b';ctx.shadowBlur=13;ctx.fillStyle='#ff5268';
+  for(let i=0;i<n;i++){const x=s.x+i*sw;ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+sw/2,GROUND-h);ctx.lineTo(x+sw,GROUND);ctx.closePath();ctx.fill();}
+  ctx.restore();
+ }
+ function drawProjectile(o){
+  const cx=o.x+o.w/2,cy=o.y+o.h/2,r=o.w/2;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(o.angle||0);
+  ctx.shadowColor=o.color;ctx.shadowBlur=19;
+  // 사방으로 날카로운 가시가 튀어나온 운석 모양
+  const points=12;ctx.beginPath();
+  for(let i=0;i<points*2;i++){
+   const a=i*Math.PI/points;
+   const radius=i%2===0?r*(1.08+((i%4===0)?.12:0)):r*.57;
+   const px=Math.cos(a)*radius,py=Math.sin(a)*radius;
+   if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.closePath();ctx.fillStyle=o.color;ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle='#ffb0ba';ctx.stroke();
+  ctx.shadowBlur=0;ctx.fillStyle='#641326';
+  ctx.beginPath();ctx.arc(0,0,r*.43,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,225,230,.8)';
+  ctx.beginPath();ctx.moveTo(-r*.18,-r*.12);ctx.lineTo(r*.18,-r*.3);ctx.lineTo(r*.08,r*.08);ctx.closePath();ctx.fill();
+  ctx.restore();
+ }
+ function draw(){
+  ctx.clearRect(0,0,W,H);
+  ctx.save();
+  if(petImpactTime>0){const shake=petImpactTime/.62;ctx.translate((Math.random()-.5)*13*shake,(Math.random()-.5)*10*shake);}
+  if(selectedMap==="volcano"||lavaStage){
+   const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#210f20");bg.addColorStop(.58,"#54201d");bg.addColorStop(1,"#160d16");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+   // 먼 화산 능선과 용암 균열
+   ctx.fillStyle="#351622";ctx.beginPath();ctx.moveTo(0,250);ctx.lineTo(85,120);ctx.lineTo(145,215);ctx.lineTo(245,75);ctx.lineTo(340,220);ctx.lineTo(430,115);ctx.lineTo(520,245);ctx.lineTo(520,H);ctx.lineTo(0,H);ctx.fill();
+   ctx.fillStyle="#ff6a25";ctx.shadowColor="#ff3b12";ctx.shadowBlur=22;ctx.fillRect(0,GROUND+5,W,H-GROUND);ctx.shadowBlur=0;
+   for(let i=0;i<11;i++){const x=(i*73+20)%W,y=250+((i*91+Math.floor(elapsed*28))%280);ctx.fillStyle=`rgba(255,${90+(i%3)*35},35,${.18+(i%4)*.06})`;ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill();}
+   ctx.strokeStyle="rgba(255,132,47,.16)";ctx.lineWidth=2;for(let x=25;x<W;x+=65){ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+12,GROUND-18);ctx.lineTo(x+28,GROUND);ctx.stroke();}
+  }else{
+   const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#07152d");bg.addColorStop(.72,"#102b43");bg.addColorStop(1,"#091321");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+   // 네온 도시 스카이라인
+   for(let i=0;i<13;i++){const bw=25+(i*17)%38,bh=90+(i*53)%180,x=i*43-5;ctx.fillStyle=i%2?"#102b45":"#142b49";ctx.fillRect(x,GROUND-bh,bw,bh);ctx.fillStyle=i%3===0?"rgba(73,222,255,.55)":"rgba(255,198,95,.35)";for(let wy=GROUND-bh+14;wy<GROUND-10;wy+=19)for(let wx=x+7;wx<x+bw-4;wx+=13)ctx.fillRect(wx,wy,4,7);}
+   ctx.strokeStyle="rgba(76,210,255,.12)";ctx.lineWidth=1;for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+   for(let i=0;i<24;i++){const x=(i*97+31)%W,y=(i*137+Math.floor(elapsed*22))%H;ctx.fillStyle="rgba(190,220,255,.45)";ctx.fillRect(x,y,2,2);}
+  }
+  obstacles.forEach(drawProjectile);
+  drawBossBalls();drawReflectedShots();
+  spikes.forEach(drawSpike);drawPickups();drawBoss();
+  // 충격파 연출은 게임 루프를 막지 않도록 별도 보호 구간에서 그립니다.
+  if(shockwaveTime>0){
+   try{
+    const duration=shockwaveLevel>=2?1.05:(shockwaveLevel>=1?.72:.55);
+    const t=Math.max(0,Math.min(1,1-shockwaveTime/duration));
+    const cx=player.x+player.w/2, cy=player.y+player.h/2;
+    ctx.save();
+    try{
+     ctx.globalCompositeOperation='lighter';
+     ctx.shadowColor='#53dcff';ctx.shadowBlur=24;
+     if(shockwaveLevel>=2){
+      const half=4*32*(.55+.45*t);
+      const grad=ctx.createLinearGradient(cx-half,0,cx+half,0);
+      grad.addColorStop(0,'rgba(30,110,255,0)');
+      grad.addColorStop(.22,'rgba(50,210,255,.24)');
+      grad.addColorStop(.5,'rgba(255,255,255,.82)');
+      grad.addColorStop(.78,'rgba(50,210,255,.24)');
+      grad.addColorStop(1,'rgba(30,110,255,0)');
+      ctx.fillStyle=grad;ctx.fillRect(cx-half,0,half*2,cy);
+      // 흔들리는 번개 대신 고정된 광선으로 그려 프레임 부하를 줄입니다.
+      ctx.strokeStyle='rgba(170,245,255,'+((1-t)*.8)+')';ctx.lineWidth=3;
+      for(let k=-3;k<=3;k++){
+       const x=cx+k*half/4;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+(k%2?12:-12),cy);ctx.stroke();
+      }
+     }else{
+      const radius=24+t*(shockwaveLevel>=1?285:245);
+      ctx.strokeStyle='rgba(83,220,255,'+(1-t)+')';ctx.lineWidth=12*(1-t)+2;
+      ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle='rgba(255,255,255,'+(1-t)*.8+')';ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(cx,cy,Math.max(1,radius-14),0,Math.PI*2);ctx.stroke();
+     }
+    } finally { ctx.restore(); }
+   }catch(effectError){ console.warn('Shockwave visual skipped:',effectError); }
+  }
+  if(absorptionTime>0){ctx.save();ctx.strokeStyle='rgba(255,211,77,.8)';ctx.lineWidth=3;ctx.shadowColor='#ffd34d';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(player.x+player.w/2,player.y+player.h/2,38+Math.sin(elapsed*9)*5,0,Math.PI*2);ctx.stroke();ctx.restore();}
+  // 점프 높이에 따라 플레이어와 그림자를 함께 이동시킵니다.
+  const jumpH=player.jumpHeightNow||0;ctx.fillStyle=`rgba(0,0,0,${.28-jumpH/600})`;ctx.beginPath();ctx.ellipse(player.x+player.w/2,GROUND-3,17-jumpH/12,5-jumpH/35,0,0,Math.PI*2);ctx.fill();
+  if(shieldTime>0){
+   const cx=player.x+player.w/2, cy=player.y-9;
+   ctx.save();ctx.strokeStyle='#a78bfa';ctx.lineWidth=5;ctx.shadowColor='#a78bfa';ctx.shadowBlur=20;
+   ctx.beginPath();ctx.arc(cx,cy,29,Math.PI,Math.PI*2);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(cx-29,cy);ctx.lineTo(cx+29,cy);ctx.stroke();
+   ctx.restore();
+  }
+  if(transcendTime>0){
+   const cx=player.x+player.w/2,cy=player.y+player.h/2,pulse=1+Math.sin(elapsed*12)*.06;
+   ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(cx,cy);ctx.scale(pulse,pulse);ctx.shadowColor='#ffe36a';ctx.shadowBlur=38;
+   for(const side of [-1,1]){ctx.save();ctx.scale(side,1);ctx.fillStyle='rgba(255,246,190,.88)';ctx.strokeStyle='#fff8cf';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-9,2);ctx.bezierCurveTo(-34,-28,-47,-58,-34,-82);ctx.bezierCurveTo(-18,-69,-11,-54,-9,-40);ctx.bezierCurveTo(-18,-62,-19,-78,-8,-96);ctx.bezierCurveTo(5,-70,7,-43,5,-22);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
+   ctx.strokeStyle='#fff3a6';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-28,31,Math.PI*1.08,Math.PI*1.92);ctx.stroke();ctx.restore();
+  }
+  if(goldArmorTime>0){
+   const cx=player.x+player.w/2, cy=player.y+player.h/2;
+   ctx.save();ctx.shadowColor='#ffd54a';ctx.shadowBlur=25;
+   ctx.strokeStyle='#ffe27a';ctx.lineWidth=5;ctx.fillStyle='rgba(255,194,45,.28)';
+   ctx.beginPath();ctx.roundRect(player.x-7,player.y-7,player.w+14,player.h+14,12);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#fff0a6';ctx.beginPath();ctx.arc(cx,player.y-10,10,0,Math.PI*2);ctx.fill();
+   ctx.restore();
+  }
+  const skinColor={cyan:'#45d7ff',lime:'#8cff70',rose:'#ff72b6',gold:'#ffd54a'};ctx.shadowColor=(goldArmorTime>0||transcendTime>0)?'#ffd54a':skinColor[skin];ctx.shadowBlur=transcendTime>0?48:goldArmorTime>0?28:22;roundedRect(player.x,player.y,player.w,player.h,9,(goldArmorTime>0||transcendTime>0)?'#fff0a6':skinColor[skin]);ctx.shadowBlur=0;roundedRect(player.x+8,player.y+8,6,6,3,'#eaffff');roundedRect(player.x+19,player.y+8,6,6,3,'#eaffff');roundedRect(player.x+10,player.y+21,12,3,2,'#087fa8');
+  if(equippedPet){
+   let petX=player.x+player.w+17,petY=player.y+player.h-4;
+   if(equippedPet==='ultra'&&(petActionTime>0||petGasTime>0)){const t=petGasTime>0?1:1-petActionTime/1.65;petX+=(W/2-petX)*Math.min(1,t*2.2);petY+=(H*.48-petY)*Math.min(1,t*2.2);}
+   if(equippedPet==='eunchan'&&petUpgrades.eunchan>=2) {petX=player.x+player.w/2;petY=player.y-27;}
+   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='25px sans-serif';
+   ctx.shadowColor=equippedPet==='dog'?'#ffd08a':equippedPet==='eunchan'?'#62eaff':'#9cff6a';ctx.shadowBlur=18;
+   const emoji=petData.find(p=>p.id===equippedPet).emoji;ctx.fillText(emoji,petX,petY+Math.sin(elapsed*7)*3);
+   if(equippedPet==='eunchan'&&petUpgrades.eunchan>=2&&petSuctionTime>0){
+    const pulse=(1-petSuctionTime/1.5);ctx.save();ctx.translate(petX,petY);ctx.globalAlpha=.8;ctx.strokeStyle='#8ff8ff';ctx.lineWidth=3;ctx.shadowColor='#42dfff';ctx.shadowBlur=22;
+    for(let k=0;k<5;k++){const a=elapsed*5+k*Math.PI*2/5;ctx.beginPath();ctx.arc(0,0,22+pulse*42+k*5,a,a+1.9);ctx.stroke();}
+    ctx.fillStyle='rgba(95,235,255,.18)';ctx.beginPath();ctx.arc(0,0,18+pulse*22,0,Math.PI*2);ctx.fill();ctx.restore();
+   }
+   if(equippedPet==='eunchan'&&petAbsorbFlash>0){ctx.strokeStyle='rgba(75,235,255,'+petAbsorbFlash+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(petX,petY,23+(1-petAbsorbFlash)*22,0,Math.PI*2);ctx.stroke();}
+   if(equippedPet==='ultra'&&petImpactTime>0){
+    const maxImpact=(petUpgrades.ultra||0)>=3?1.25:(petUpgrades.ultra||0)>=2?1:.78;const progress=1-petImpactTime/maxImpact;ctx.save();ctx.translate(petX,petY);ctx.globalAlpha=1-progress;
+    const rings=(petUpgrades.ultra||0)>=3?8:(petUpgrades.ultra||0)>=2?6:4;for(let ring=0;ring<rings;ring++){const radius=18+progress*(190+(petUpgrades.ultra||0)*45)+ring*17;ctx.strokeStyle=ring%3===0?'#eaff9b':ring%3===1?'#8cff54':'rgba(210,255,170,.85)';ctx.lineWidth=(petUpgrades.ultra||0)>=3?9-ring*.55:7-ring*.5;ctx.shadowColor='#9cff54';ctx.shadowBlur=30;ctx.beginPath();ctx.ellipse(0,0,radius,radius*(.48+ring*.025),0,0,Math.PI*2);ctx.stroke();}
+    ctx.restore();
+   }
+   if(equippedPet==='ultra'&&petGasTime>0){
+    ctx.globalAlpha=Math.min(1,petGasTime/.45);ctx.fillStyle='rgba(125,255,90,.55)';ctx.shadowColor='#8dff65';ctx.shadowBlur=28;
+    for(let k=0;k<7;k++){const a=k*Math.PI*2/7,rr=23+(k%3)*9;ctx.beginPath();ctx.arc(petX+Math.cos(a)*rr,petY+Math.sin(a)*rr,13+(k%2)*5,0,Math.PI*2);ctx.fill();}
+    ctx.globalAlpha=1;ctx.fillStyle='#d9ffb0';ctx.font='bold 21px sans-serif';ctx.fillText('방구뿡!!!',petX,petY-54);
+   }
+   ctx.restore();
+  }
+
+  if(equippedPet==='ultra'&&petClearTime>0){ctx.save();const lv=petUpgrades.ultra||0;for(let i=0;i<petGasParticles.length;i++){const g=petGasParticles[i],pulse=.72+.28*Math.sin(elapsed*5*g.speed+g.phase);ctx.globalAlpha=(lv>=3?.30:.23)*pulse;ctx.fillStyle=i%3===0?'#caff8a':i%3===1?'#8dff62':'#e4ffb7';ctx.shadowColor='#8dff65';ctx.shadowBlur=lv>=3?27:19;ctx.beginPath();ctx.arc(g.x+Math.sin(elapsed*1.7+g.phase)*9,g.y+Math.cos(elapsed*1.3+g.phase)*7,g.r*pulse,0,Math.PI*2);ctx.fill();if(lv>=2){ctx.globalAlpha=.22*pulse;ctx.strokeStyle='#baff78';ctx.lineWidth=3;ctx.beginPath();ctx.arc(g.x,g.y,g.r*1.55,0,Math.PI*2);ctx.stroke();}}ctx.restore();}
+  ctx.strokeStyle=(selectedMap==="volcano"||lavaStage)?"rgba(255,116,42,.75)":"rgba(69,215,255,.35)";ctx.setLineDash([5,8]);ctx.beginPath();ctx.moveTo(0,GROUND);ctx.lineTo(W,GROUND);ctx.stroke();ctx.setLineDash([]);
+  if(slowTime>0||doubleTime>0){ctx.fillStyle='#fff0a6';ctx.font='bold 13px sans-serif';ctx.textAlign='right';ctx.fillText((slowTime>0?'시간 정지급 감속 '+slowTime.toFixed(1)+'초 ':'')+(doubleTime>0?'점수 2배 '+doubleTime.toFixed(1)+'초':''),W-12,22);}
+  ctx.fillStyle=(selectedMap==="volcano"||lavaStage)?"#ff9b45":"#8eeaff";ctx.font="bold 13px sans-serif";ctx.textAlign="left";ctx.fillText(selectedMap==="volcano"?"VOLCANO WORLD":(lavaStage?"LAVA ZONE":"NEON CITY"),12,22);
+  if(selectedMap==="city"&&score>=200&&!lavaStage){ctx.fillStyle="#ff9b9b";ctx.fillText("SPIKES ACTIVE",12,40);}
+  if(magnetTime>0){ctx.fillStyle='#ff9bc0';ctx.font='bold 13px sans-serif';ctx.textAlign='right';ctx.fillText('자석 '+magnetTime.toFixed(1)+'초',W-12,42);}
+  if(flash>0){ctx.fillStyle=`rgba(255,255,255,${Math.min(.22,flash*.4)})`;ctx.fillRect(0,0,W,H);}
+  if(perfectTimer>0){
+   ctx.save();ctx.textAlign='center';ctx.font='900 34px Arial,sans-serif';
+   ctx.fillStyle='#d8a7ff';ctx.shadowColor='#a020f0';ctx.shadowBlur=24;
+   ctx.fillText('Perfect',W/2,Math.max(72,player.y-38));ctx.restore();
+  }
+  ctx.restore();
+ }
+ function loop(now){
+  if(!running)return;const dt=Math.min((now-lastTime)/1000,.035);lastTime=now;elapsed+=dt;score+=dt*10*(doubleTime>0?2:1);
+  if(selectedMap==="city"&&score>=600&&!lavaStage){lavaStage=true;stopMusic();startMusic();flash=.35;}
+  shieldTime=Math.max(0,shieldTime-dt);shieldCooldown=Math.max(0,shieldCooldown-dt);transcendTime=Math.max(0,transcendTime-dt);shieldCooldownMax=boss?2:5;
+  if(bossMode)goldArmorTime=0;else if(goldArmorTime>0){goldArmorTime=Math.max(0,goldArmorTime-dt);if(goldArmorTime===0)shieldCooldown=0;}
+  perfectTimer=Math.max(0,perfectTimer-dt);flash=Math.max(0,flash-dt);
+  shockwaveCooldown=Math.max(0,shockwaveCooldown-dt);absorbCooldown=Math.max(0,absorbCooldown-dt);
+  absorptionTime=Math.max(0,absorptionTime-dt);energyPullTime=Math.max(0,energyPullTime-dt);shockwaveTime=Math.max(0,shockwaveTime-dt);
+  slowTime=Math.max(0,slowTime-dt);doubleTime=Math.max(0,doubleTime-dt);
+  if(!bossMode){pickupTimer-=dt;if(pickupTimer<=0){spawnPickup();pickupTimer=rand(13,19);}}updateBoss(dt);
+  petSkillCooldown=Math.max(0,petSkillCooldown-dt);petActionTime=Math.max(0,petActionTime-dt);petGasTime=Math.max(0,petGasTime-dt);petImpactTime=Math.max(0,petImpactTime-dt);petClearTime=Math.max(0,petClearTime-dt);petAbsorbFlash=Math.max(0,petAbsorbFlash-dt);petSuctionTime=Math.max(0,petSuctionTime-dt);
+  if(bossMode){petClearPending=false;petActionTime=0;petClearTime=0;petSuctionTime=0;petAbsorbFlash=0;petGasTime=0;petImpactTime=0;petAbsorbCooldown=petUpgrades.eunchan>=1?10:18;}
+  if(!bossMode&&petClearPending&&petActionTime<=.9){
+   const removed=obstacles.length+bossBalls.length;
+   obstacles.splice(0,obstacles.length);bossBalls.splice(0,bossBalls.length);
+   const petLevel=petUpgrades.ultra||0;petClearTime=petLevel>=3?5:petLevel>=2?2:0;
+   petGasTime=Math.max(1.15,petClearTime);petImpactTime=petLevel>=3?1.25:petLevel>=2?1:.78;petClearPending=false;flash=petLevel>=3?.65:petLevel>=2?.5:.38;playFartSound();
+   const count=petLevel>=3?90:petLevel>=2?55:24;petGasParticles=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*(H-35),r:petLevel>=3?9+Math.random()*19:petLevel>=2?8+Math.random()*16:7+Math.random()*12,phase:Math.random()*Math.PI*2,speed:.7+Math.random()*1.5}));
+   if(removed>0)perfectTimer=.75;
+  }
+  if(petClearTime>0){obstacles.splice(0,obstacles.length);bossBalls.splice(0,bossBalls.length);}
+  if(!bossMode&&equippedPet==='eunchan'){
+   petAbsorbCooldown-=dt;
+   if(petAbsorbCooldown<=0){
+    petAbsorbCooldown=petUpgrades.eunchan>=1?10:18;
+    petSuctionTime=petUpgrades.eunchan>=2?1.5:1.1;petAbsorbFlash=.9;playPetEatSound();
+    const px=player.x+player.w/2,py=player.y+player.h/2;
+    const candidates=[...obstacles.map(o=>({o,kind:'obstacle'})),...bossBalls.map(o=>({o,kind:'boss'}))];
+    candidates.sort((a,b)=>Math.hypot(a.o.x+a.o.w/2-px,a.o.y+a.o.h/2-py)-Math.hypot(b.o.x+b.o.w/2-px,b.o.y+b.o.h/2-py));
+    const chosen=new Set(candidates.slice(0,petUpgrades.eunchan>=2?60:30).map(v=>v.o));let absorbed=0;
+    if(petUpgrades.eunchan<2){
+     for(let i=obstacles.length-1;i>=0;i--)if(chosen.has(obstacles[i])){obstacles.splice(i,1);absorbed++;}
+     for(let i=bossBalls.length-1;i>=0;i--)if(chosen.has(bossBalls[i])){bossBalls.splice(i,1);absorbed++;}
+    }
+    if(absorbed>0){const gain=absorbed*5;coins+=gain;pickupCoins+=gain;saveEconomy();showCoinGain(gain);}
+   }
+   // 1단계부터 자석처럼 모든 종류의 아이템을 끌어당깁니다.
+   if(petUpgrades.eunchan>=1&&petSuctionTime>0){
+    const px=player.x+player.w/2,py=player.y+player.h/2;
+    for(const item of pickups){const dx=px-item.x,dy=py-item.y,d=Math.hypot(dx,dy)||1;item.x+=dx/d*Math.min(900,d*4)*dt;item.y+=dy/d*Math.min(900,d*4)*dt;}
+   }
+   // 2단계는 커비처럼 투사체까지 펫 쪽으로 빨아들입니다.
+   if(petUpgrades.eunchan>=2&&petSuctionTime>0){
+    const px=player.x+player.w/2,py=player.y-20;let gained=0;
+    for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i],dx=px-(o.x+o.w/2),dy=py-(o.y+o.h/2),d=Math.hypot(dx,dy)||1;o.x+=dx/d*Math.min(1150,d*5)*dt;o.y+=dy/d*Math.min(1150,d*5)*dt;if(d<34){obstacles.splice(i,1);gained+=5;}}
+    for(let i=bossBalls.length-1;i>=0;i--){const o=bossBalls[i],dx=px-(o.x+o.w/2),dy=py-(o.y+o.h/2),d=Math.hypot(dx,dy)||1;o.x+=dx/d*Math.min(1150,d*5)*dt;o.y+=dy/d*Math.min(1150,d*5)*dt;if(d<34){bossBalls.splice(i,1);gained+=5;}}
+    if(gained>0){coins+=gained;pickupCoins+=gained;saveEconomy();showCoinGain(gained);}
+   }
+  }else{petAbsorbCooldown=petUpgrades.eunchan>=1?10:18;petSuctionTime=0;}
+
+  const level=1+Math.floor(elapsed/15);magnetTime=Math.max(0,magnetTime-dt);scoreEl.textContent=Math.floor(score);levelEl.textContent=level;document.getElementById("timeStat").textContent=Math.floor(elapsed)+"초";document.getElementById("perfectStat").textContent=perfectCount;document.getElementById("bossHitStat").textContent=Math.max(0,bossMaxHp-bossHits)+"/"+bossMaxHp+" HP";if(!bossMode&&score>=500)achievement("500점 돌파");if(!bossMode&&score>=1000)achievement("1000점 돌파");
+  const shieldBtn=document.getElementById('shieldBtn');
+  shieldBtn.textContent=transcendTime>0?'황금갑옷 초월 '+transcendTime.toFixed(1)+'초':!ownedSkills.includes('shield')?'방패 Q 🔒':transcendLevel>=1?(transcendParries>=20?(shieldCooldown>0?'황금갑옷 초월 준비 · '+shieldCooldown.toFixed(1)+'초':'황금갑옷 초월 Q'):('패링 '+transcendParries+'/20'+(shieldCooldown>0?' · '+shieldCooldown.toFixed(1)+'초':''))):(!bossMode&&goldArmorTime>0?'골든갑옷 '+goldArmorTime.toFixed(1)+'초':(!bossMode&&goldReady?'골든갑옷 Q':(parryLevel>=1?(shieldCooldown<=0?'패링 Q':'패링 '+shieldCooldown.toFixed(1)+'초'):(shieldCooldown<=0?'방패 Q':'방패 '+shieldCooldown.toFixed(1)+'초'))));
+  shieldBtn.disabled=!ownedSkills.includes('shield')||(transcendLevel>=1?(transcendParries<20||shieldCooldown>0):(shieldCooldown>0&&(!goldReady||bossMode)))||goldArmorTime>0||transcendTime>0;shieldBtn.style.opacity=shieldBtn.disabled?'.55':'1';
+  const petBtn=document.getElementById('petSkillBtn');
+  if(equippedPet==='ultra'){petBtn.textContent=petSkillCooldown>0?'방구뿡 '+petSkillCooldown.toFixed(1)+'초':'방구뿡! (F) · '+([40,30,25,22][petUpgrades.ultra||0])+'초';petBtn.disabled=petSkillCooldown>0;petBtn.style.opacity=petBtn.disabled?'.55':'1';}
+  else if(equippedPet==='eunchan'){petBtn.textContent=(petUpgrades.eunchan>=2?'뚜띠은찬이 흡수 ':'은찬이 자석 흡수 ')+Math.max(0,petAbsorbCooldown).toFixed(1)+'초';petBtn.disabled=true;petBtn.style.opacity='.7';}
+  else if(equippedPet==='dog'){petBtn.textContent='🐶 강아지 장착 중';petBtn.disabled=true;petBtn.style.opacity='.7';}
+  else{petBtn.textContent='방구뿡 🔒';petBtn.disabled=true;petBtn.style.opacity='.55';}
+  const shockBtn=document.getElementById('shockwaveBtn'),absorbBtn=document.getElementById('absorbBtn');
+  shockBtn.textContent=!ownedSkills.includes('shockwave')?'충격파 R 🔒':shockwaveCooldown>0?'충격파 '+shockwaveCooldown.toFixed(1)+'초':'충격파 R';if(shieldSkillLevel>=1&&shockwaveLevel>=1&&perfectPassiveFlash>0)shockBtn.textContent+=' ⚡-1초';
+  perfectPassiveFlash=Math.max(0,perfectPassiveFlash-dt);
+  shockBtn.disabled=!ownedSkills.includes('shockwave')||shockwaveCooldown>0;shockBtn.style.opacity=shockBtn.disabled?'.55':'1';
+  absorbBtn.textContent=!ownedSkills.includes('absorb')?'흡수 C 🔒':absorptionTime>0?'흡수 '+absorptionTime.toFixed(1)+'초':absorbCooldown>0?'흡수 '+absorbCooldown.toFixed(1)+'초':'흡수 C';
+  absorbBtn.disabled=!ownedSkills.includes('absorb')||absorbCooldown>0;absorbBtn.style.opacity=absorbBtn.disabled?'.55':'1';
+  if(!bossMode&&score<1000){spawnTimer+=dt;const interval=Math.max(.19,.98-elapsed*.014)*({easy:1.65,normal:1,hard:.68,hell:.43}[difficulty]);if(spawnTimer>=interval){spawnTimer=0;spawnWave();}}else{obstacles=[];spikes=[];if(bossMode)pickups=[];}
+  const direction=(keys.right?1:0)-(keys.left?1:0);
+  const moveSpeed=player.speed*({easy:1.12,normal:1,hard:.94,hell:.88,boss:1}[difficulty]);if(pointerX!==null){const target=pointerX-player.w/2;player.x+=Math.sign(target-player.x)*Math.min(Math.abs(target-player.x),moveSpeed*dt*1.25);}else player.x+=direction*moveSpeed*dt;
+  player.x=Math.max(8,Math.min(W-player.w-8,player.x));
+  if(player.jumpTime>0){player.jumpTime=Math.max(0,player.jumpTime-dt);const p=1-player.jumpTime/player.jumpDuration;player.jumpHeightNow=Math.sin(p*Math.PI)*player.jumpHeight;}else player.jumpHeightNow=0;
+  player.jumpCooldown=Math.max(0,player.jumpCooldown-dt);player.y=player.baseY-player.jumpHeightNow;
+  for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.y+=o.speed*dt*(slowTime>0?.48:1);o.x+=o.drift*dt*(slowTime>0?.48:1);if(o.x<4||o.x+o.w>W-4)o.drift*=-1;if(o.y>H+50){obstacles.splice(i,1);continue;}
+   const pad=5;
+   if(!o.nearChecked&&o.y>player.y-10&&o.y<player.y+player.h+8){const gap=Math.max(player.x-(o.x+o.w),o.x-(player.x+player.w),0);if(gap>0&&gap<17){o.nearChecked=true;nearMisses++;score+=5;perfectTimer=Math.max(perfectTimer,.45);}}
+   o.angle+=o.spin*dt;
+   // 뚜띠은찬이의 흡입 중인 투사체는 플레이어 충돌 판정을 건너뜁니다.
+   // 흡입 이동이 끝나기 전에 캐릭터에 닿아 사망하던 버그 방지.
+   if(petUpgrades.eunchan>=2&&petSuctionTime>0)continue;
+   const playerHit=player.x+pad<o.x+o.w&&player.x+player.w-pad>o.x&&player.y+pad<o.y+o.h&&player.y+player.h-pad>o.y;
+   if((goldArmorTime>0||transcendTime>0)&&playerHit){obstacles.splice(i,1);continue;}
+   const shieldBox={x:player.x-12,y:player.y-30,w:player.w+24,h:24};
+   const shieldHit=shieldTime>0&&shieldBox.x<o.x+o.w&&shieldBox.x+shieldBox.w>o.x&&shieldBox.y<o.y+o.h&&shieldBox.y+shieldBox.h>o.y;
+   if(shieldHit){
+    if(parryLevel>=1){if(transcendLevel>=1)transcendParries=Math.min(20,transcendParries+1);reflectedShots.push({x:o.x+o.w*.15,y:o.y,w:Math.max(14,o.w*.7),h:Math.max(18,o.h*.8),vy:-900,life:1.35});parryEffects.push({x:o.x+o.w/2,y:o.y+o.h/2,life:.38,max:.38});}obstacles.splice(i,1);playGameSfx('parry');
+    if(performance.now()-shieldActivatedAt<=100){perfectTimer=1.0;shieldCooldown=0;score+=10;perfectCount++;if(shieldSkillLevel>=1&&shockwaveLevel>=1){shockwaveCooldown=Math.max(0,shockwaveCooldown-1);perfectPassiveFlash=0.8;}if(perfectCount>=10)achievement("Perfect 10회");}
+    shieldTime=0;
+    if(transcendLevel<1&&!bossMode&&!goldReady){if(transcendLevel<1){shieldBlocks++;if(shieldBlocks>=goldenShieldThreshold()){goldReady=true;shieldBlocks=0;}}}
+    continue;
+   }
+   if(playerHit){draw();endGame('떨어지는 장애물에 부딪혔어요!');return;}
+  }
+  for(let i=parryEffects.length-1;i>=0;i--){parryEffects[i].life-=dt;if(parryEffects[i].life<=0)parryEffects.splice(i,1);}
+  for(let i=reflectedShots.length-1;i>=0;i--){const r=reflectedShots[i];r.y+=r.vy*dt;r.life-=dt;let consumed=false;for(let j=obstacles.length-1;j>=0;j--){const o=obstacles[j];if(r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y){parryEffects.push({x:o.x+o.w/2,y:o.y+o.h/2,life:.32,max:.32,gold:!!r.gold});obstacles.splice(j,1);consumed=true;break;}}if(!consumed){for(let j=bossBalls.length-1;j>=0;j--){const o=bossBalls[j];if(r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y){parryEffects.push({x:o.x+o.w/2,y:o.y+o.h/2,life:.32,max:.32,gold:!!r.gold});bossBalls.splice(j,1);consumed=true;break;}}}if(consumed||r.life<=0||r.y+r.h<0)reflectedShots.splice(i,1);}
+  if(transcendTime>0){
+   const cx=player.x+player.w/2,cy=player.y+player.h/2,range=10*32;
+   for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i],ox=o.x+o.w/2,oy=o.y+o.h/2;if(Math.abs(ox-cx)<=range&&Math.abs(oy-cy)<=range){parryEffects.push({x:ox,y:oy,life:.5,max:.5,gold:true});reflectedShots.push({x:ox-7,y:oy,w:14,h:22,vy:-980,life:1.5,gold:true});obstacles.splice(i,1);}}
+   for(let i=bossBalls.length-1;i>=0;i--){const o=bossBalls[i],ox=o.x+o.w/2,oy=o.y+o.h/2;if(Math.abs(ox-cx)<=range&&Math.abs(oy-cy)<=range){parryEffects.push({x:ox,y:oy,life:.5,max:.5,gold:true});reflectedShots.push({x:ox-7,y:oy,w:14,h:22,vy:-980,life:1.5,gold:true});bossBalls.splice(i,1);}}
+  }
+  if(bossLaser&&bossLaser.warning<=0&&bossLaser.active>0){const lx=bossLaser.x;if(player.x+player.w>lx-14&&player.x<lx+14&&transcendTime<=0){draw();endGame('보스의 레이저에 맞았어요!');return;}}
+  for(let i=bossBalls.length-1;i>=0;i--){const o=bossBalls[i];o.x+=o.vx*dt;o.y+=o.vy*dt;if(o.x<-50||o.x>W+50||o.y<-50||o.y>H+50){if(o.y>H+50){bossDodges++;if(bossDodges>=5)achievement("보스 공격 5회 회피");}bossBalls.splice(i,1);continue;}
+   // 커비식 흡입 중인 보스 투사체도 흡입 완료 전에는 충돌하지 않도록 보호합니다.
+   if(petUpgrades.eunchan>=2&&petSuctionTime>0)continue;
+   const sb={x:player.x-15,y:player.y-28,w:player.w+30,h:26};const sh=shieldTime>0&&sb.x<o.x+o.w&&sb.x+sb.w>o.x&&sb.y<o.y+o.h&&sb.y+sb.h>o.y;const hit=player.x+5<o.x+o.w&&player.x+player.w-5>o.x&&player.y+5<o.y+o.h&&player.y+player.h-5>o.y;const kind=o.kind||'normal';if(sh&&kind!=='unblockable'){if(parryLevel>=1&&kind!=='unblockable'){if(transcendLevel>=1)transcendParries=Math.min(20,transcendParries+1);reflectedShots.push({x:o.x+o.w*.15,y:o.y,w:Math.max(14,o.w*.7),h:Math.max(18,o.h*.8),vy:-900,life:1.35});parryEffects.push({x:o.x+o.w/2,y:o.y+o.h/2,life:.38,max:.38});}bossBalls.splice(i,1);playGameSfx('parry');shieldTime=0;if(transcendLevel<1){shieldBlocks++;if(shieldBlocks>=goldenShieldThreshold()){goldReady=true;shieldBlocks=0;}}if(kind==='damage'){shieldCooldown=0;bossHits++;document.getElementById("bossStatus").textContent="파란 공격 패링 성공! 쿨타임 초기화 · 보스 HP "+Math.max(0,bossMaxHp-bossHits)+"/"+bossMaxHp;}else document.getElementById("bossStatus").textContent="일반 공격 방어 성공! 보스 HP "+Math.max(0,bossMaxHp-bossHits)+"/"+bossMaxHp;if(bossHits>=bossMaxHp){boss=null;bossBalls=[];bossLaser=null;shieldCooldownMax=5;shieldCooldown=0;achievement("보스 격파");if(bossMode){const rewards=[100,500,5000,100000];const reward=rewards[bossStage]||100;coins+=reward;runCoins+=reward;saveEconomy();showCoinGain(reward);bossHits=bossMaxHp;document.getElementById("bossStatus").textContent="보스 격파! +"+reward.toLocaleString("ko-KR")+"코인 · 보스 모드 클리어!";finishBossMode(reward);return;}else{bossHits=bossMaxHp;document.getElementById("bossStatus").textContent="보스 격파! +100코인";coins+=100;runCoins+=100;saveEconomy();showCoinGain(100);}}continue;}if((goldArmorTime>0||transcendTime>0)&&hit&&kind!=='unblockable'){bossBalls.splice(i,1);continue;}if(hit){draw();endGame(kind==='unblockable'?"회색 방어 불가 공격에 맞았어요!":"보스의 공격에 맞았어요!");return;}}
+  for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];if((magnetTime>0&&p.type==='coin')||(absorptionTime>0&&p.type==='coin')){const dxm=player.x+player.w/2-p.x,dym=player.y+player.h/2-p.y,dist=Math.hypot(dxm,dym);if(dist>0&&(energyPullTime>0||dist<260)){const speed=energyPullTime>0?Math.max(650,dist*4):Math.min(430,dist*3);p.x+=dxm/dist*Math.min(speed,dist*3)*dt;p.y+=dym/dist*Math.min(speed,dist*3)*dt;}}p.y+=145*dt;p.spin+=dt*2.5;if(p.y>H+30){pickups.splice(i,1);continue;}const dx=(player.x+player.w/2)-p.x,dy=(player.y+player.h/2)-p.y;if(Math.hypot(dx,dy)<player.w/2+p.r){if(p.type==='coin'){const gain=absorptionTime>0?20:10;coins+=gain;pickupCoins+=gain;if(transcendLevel<1&&absorptionTime>0&&energyAbsorbLevel>=2)goldArmorTime=Math.max(goldArmorTime,2);saveEconomy();showCoinGain(gain);}else if(p.type==='slow')slowTime=6+upgrades.items;else if(p.type==='double')doubleTime=7+upgrades.items;else if(p.type==='magnet')magnetTime=8+upgrades.items;else shieldCooldown=0;pickups.splice(i,1);}}
+  if(!bossMode)updateSpikes(dt);else spikes=[];
+  for(const s of spikes){if(goldArmorTime<=0&&s.phase!=='warning'&&s.height>0){const playerBottom=player.y+player.h;const spikeTop=GROUND-s.height;const overlaps=player.x+player.w-5>s.x&&player.x+5<s.x+s.w;if(overlaps&&playerBottom>spikeTop+5){draw();endGame(s.type==='lava'?'용암에 닿았어요! 분출 구역을 피해 이동하세요.':'바닥 가시에 찔렸어요! 점프해서 피할 수 있어요.');return;}}}
+  try { draw(); } catch(renderError) { console.error('Render error:',renderError); }
+  if(running) requestAnimationFrame(loop);
+ }
+
+ function showCoinGain(amount){
+  // 코인을 획득하는 즉시 우측 상단 숫자를 갱신하고 획득 애니메이션 표시
+  const count=document.getElementById('headerCoinCount');if(count)count.textContent=coins.toLocaleString('ko-KR');
+  const balance=document.getElementById('coinBalance');if(balance)balance.textContent=coins.toLocaleString('ko-KR');
+  const box=document.getElementById('headerCoinBox');if(box){box.classList.remove('bump');void box.offsetWidth;box.classList.add('bump');}
+  const el=document.createElement('div');el.className='coin-float';el.textContent='+'+amount+' 🪙';const r=(box||document.querySelector('header')).getBoundingClientRect();el.style.left=(r.left+r.width-95)+'px';el.style.top=(r.top+4)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),1000);
+}
+ const petData=[
+  {id:'dog',name:'강아지',emoji:'🐶',cost:10000,desc:'장착 시 이동속도 15% 증가 · 1단계 강화 시 30%'},
+  {id:'eunchan',name:petUpgrades.eunchan>=2?'뚜띠은찬이':'은찬이',emoji:'🧑',cost:49999,desc:'기본 18초마다 투사체 흡수 · 강화 시 자석 및 커비식 흡수'},
+  {id:'ultra',name:'최강울트라태양초뚜띠',emoji:'🌶️',cost:99999,desc:'방구뿡! 기본 40초 쿨타임 · 강화 시 더 넓고 강력한 방구 임팩트'}
+ ];
+ function saveEconomy(){
+  localStorage.setItem('dodgeCoins',String(coins));
+  localStorage.setItem('dodgeOwnedSkins',JSON.stringify(ownedSkins));
+  localStorage.setItem('dodgeOwnedSkills',JSON.stringify(ownedSkills));
+  localStorage.setItem('dodgeOwnedPets',JSON.stringify(ownedPets));localStorage.setItem('dodgeEquippedPet',equippedPet);localStorage.setItem('dodgePetUpgrades',JSON.stringify(petUpgrades));
+  localStorage.setItem('dodgeUpgrades',JSON.stringify(upgrades));
+  renderShop();
+ }
+ const skinData=[
+  {id:'cyan',name:'기본 블루',cost:0,color:'#45d7ff'},
+  {id:'lime',name:'네온 그린',cost:500,color:'#8cff70'},
+  {id:'rose',name:'로즈 핑크',cost:1000,color:'#ff72b6'},
+  {id:'gold',name:'골드',cost:2000,color:'#ffd54a'}
+ ];
+ const skillData=[
+  {id:'shield',name:'방패 (Q)',desc:'짧은 시간 장애물과 보스 공격을 막아요.',cost:600,color:'#a78bfa'},
+  {id:'shockwave',name:'충격파 (R)',desc:'주변 장애물과 보스 투사체를 날려버려요. 쿨타임 12초.',cost:900,color:'#53dcff'},
+  {id:'absorb',name:'에너지 흡수 (C)',desc:'8초간 코인을 끌어당기고 코인 획득량이 2배가 돼요. 쿨타임 20초.',cost:1200,color:'#ffd34d'}
+ ];
+ const upgradeData=[
+  {id:'speed',name:'이동 속도',desc:'이동 속도 +5.5% / 단계',base:350},
+  {id:'jump',name:'점프 강화',desc:'점프 높이 +7% / 단계',base:300},
+  {id:'shield',name:'방패 지속시간',desc:'방패 지속시간 +0.14초 / 단계',base:400},
+  {id:'items',name:'아이템 지속시간',desc:'아이템 효과 +1초 / 단계',base:300}
+ ];
+ function renderShop(){
+  const balance=document.getElementById('coinBalance');if(!balance)return;
+  balance.textContent=coins;const headerCount=document.getElementById('headerCoinCount');if(headerCount)headerCount.textContent=coins.toLocaleString('ko-KR');
+  const shop=document.getElementById('skinShop');shop.innerHTML='';
+  skinData.forEach(item=>{
+   const owned=ownedSkins.includes(item.id),selected=skin===item.id;
+   const b=document.createElement('button');b.type='button';b.className='shop-skin'+(selected?' selected':'');
+   b.innerHTML='<span class="swatch" style="background:'+item.color+'"></span><b>'+item.name+'</b><small>'+(owned?(selected?'착용 중':'보유 · 눌러서 착용'):'🪙 '+item.cost+' 코인')+'</small>';
+   b.addEventListener('click',()=>{
+    if(owned){skin=item.id;localStorage.setItem('dodgeEquippedSkin',skin);document.getElementById('menuSkin').value=item.id;renderShop();return;}
+    if(coins<item.cost){alert('코인이 부족해요! 게임을 플레이해서 코인을 모아보세요.');return;}
+    coins-=item.cost;ownedSkins.push(item.id);skin=item.id;localStorage.setItem('dodgeEquippedSkin',skin);document.getElementById('menuSkin').value=item.id;saveEconomy();
+   });
+   shop.appendChild(b);
+  });
+  const petShop=document.getElementById('petShop');petShop.innerHTML='';
+  petData.forEach(pet=>{
+   const owned=ownedPets.includes(pet.id),equipped=equippedPet===pet.id;
+   const row=document.createElement('div');row.className='upgrade-item skill-item';
+   const info=document.createElement('div');info.innerHTML='<b>'+pet.emoji+' '+pet.name+'</b><small>'+pet.desc+'</small>';
+   const btn=document.createElement('button');btn.type='button';
+   btn.textContent=equipped?'장착 중':owned?'장착':'🪙 '+pet.cost.toLocaleString('ko-KR');
+   btn.disabled=equipped||(!owned&&coins<pet.cost);
+   btn.addEventListener('click',()=>{
+    if(owned){equippedPet=pet.id;localStorage.setItem('dodgeEquippedPet',equippedPet);renderShop();return;}
+    if(coins<pet.cost)return;
+    coins-=pet.cost;ownedPets.push(pet.id);equippedPet=pet.id;saveEconomy();
+   });
+   row.append(info,btn);petShop.appendChild(row);
+  });
+  const addPetUpgrade=(title,desc,cost,level,maxLevel,action,locked=false)=>{
+   const row=document.createElement('div');row.className='upgrade-item skill-item';
+   const info=document.createElement('div');info.innerHTML='<b>⬆ '+title+'</b><small>'+desc+'</small>';
+   const btn=document.createElement('button');btn.type='button';
+   btn.textContent=level>=maxLevel?'강화 완료':(locked?'1단계 먼저 구매':'🪙 '+cost.toLocaleString('ko-KR'));
+   btn.disabled=level>=maxLevel||locked||coins<cost;
+   btn.addEventListener('click',()=>{if(level>=maxLevel||locked||coins<cost)return;coins-=cost;action();saveEconomy();});
+   row.append(info,btn);petShop.appendChild(row);
+  };
+  if(ownedPets.includes('dog')) addPetUpgrade('강아지 1단계 강화','이동속도 보너스 15% → 30%',150000,petUpgrades.dog||0,1,()=>{petUpgrades.dog=1;});
+  if(ownedPets.includes('eunchan')){
+   addPetUpgrade('은찬이 1단계 강화','200,000코인 · 쿨타임 18초 → 10초 · 모든 아이템 자석 흡수',200000,petUpgrades.eunchan||0,1,()=>{petUpgrades.eunchan=1;});
+   addPetUpgrade('은찬이 2단계 강화','300,000코인 · 뚜띠은찬이로 진화 · 쿨타임 10초 유지 · 커비식 흡입',300000,petUpgrades.eunchan||0,2,()=>{petUpgrades.eunchan=2;},(petUpgrades.eunchan||0)<1);
+  }
+  if(ownedPets.includes('ultra')){
+   const ultraLv=petUpgrades.ultra||0;
+   addPetUpgrade('최강울트라태양초뚜띠 1단계','350,000코인 · 쿨타임 40초 → 30초 · 첫 방구 폭발 임팩트 강화',350000,ultraLv,1,()=>{petUpgrades.ultra=1;});
+   addPetUpgrade('최강울트라태양초뚜띠 2단계','500,000코인 · 쿨타임 30초 → 25초 · 2초 동안 투사체 연속 제거 + 맵 전체 방구 구름',500000,ultraLv,2,()=>{petUpgrades.ultra=2;},ultraLv<1);
+   addPetUpgrade('최강울트라태양초뚜띠 3단계','700,000코인 · 쿨타임 25초 → 22초 · 5초 동안 투사체 연속 제거 + 더 많은 맵 전체 방구 임팩트',700000,ultraLv,3,()=>{petUpgrades.ultra=3;},ultraLv<2);
+  }
+  const skillShop=document.getElementById('skillShop');skillShop.innerHTML='';
+  skillData.forEach(item=>{
+   const owned=ownedSkills.includes(item.id);
+   const row=document.createElement('div');row.className='upgrade-item skill-item';
+   const info=document.createElement('div');info.innerHTML='<b>'+item.name+'</b><small>'+item.desc+'</small>';
+   const btn=document.createElement('button');btn.type='button';btn.textContent=owned?'구매 완료':'🪙 '+item.cost;
+   btn.disabled=owned||coins<item.cost;
+   btn.addEventListener('click',()=>{if(owned||coins<item.cost)return;coins-=item.cost;ownedSkills.push(item.id);saveEconomy();});
+   row.append(info,btn);skillShop.appendChild(row);
+  });
+  const skillUpgrades=document.getElementById('skillUpgradeShop');skillUpgrades.innerHTML='';
+  const special=[
+   {id:'shield',name:'방패 강화',desc:'1,000코인 · 골든갑옷 조건: 10회 → 7회 방어',level:shieldSkillLevel,max:1,cost:1000},
+   {id:'parry',name:'방패 초월 · 패링',desc:'5,000코인 · 방패 강화 필요 · 방패와 동일한 쿨타임으로 투사체를 반사해 다른 투사체 1개 제거',level:parryLevel,max:1,cost:5000},
+   {id:'transcend',name:'골든갑옷 초월',desc:'900,000코인 · 패링 초월 필요 · 패링 20회 성공 후 Q로 5초 발동, 천사 날개와 황금 광휘로 주변 10칸의 모든 투사체 반사',level:transcendLevel,max:1,cost:900000},
+   {id:'shockwave1',name:'충격파 1단계',desc:'1,500코인 · 쿨타임 8초 + 범위 증가',level:shockwaveLevel,max:1,cost:1500},
+   {id:'shockwave2',name:'충격파 2단계',desc:'2,000코인 · 좌우 4칸 폭으로 화면 위까지 전부 제거',level:shockwaveLevel,max:2,cost:2000},
+   {id:'absorb1',name:'에너지 흡수 1단계',desc:'1,500코인 · 스킬 사용 시 맵 전체 코인을 캐릭터에게 끌어당겨요.',level:energyAbsorbLevel,max:1,cost:1500},
+   {id:'absorb2',name:'에너지 흡수 2단계',desc:'2,000코인 · 흡수 중 코인을 먹으면 골든갑옷 2초 발동',level:energyAbsorbLevel,max:2,cost:2000}
+  ];
+  special.forEach(item=>{const bought=item.id==='shield'?shieldSkillLevel>=1:item.id==='parry'?parryLevel>=1:item.id==='transcend'?transcendLevel>=1:item.id==='shockwave1'?shockwaveLevel>=1:item.id==='shockwave2'?shockwaveLevel>=2:item.id==='absorb1'?energyAbsorbLevel>=1:energyAbsorbLevel>=2;const row=document.createElement('div');row.className='upgrade-item skill-item';const info=document.createElement('div');info.innerHTML='<b>'+item.name+'</b><small>'+item.desc+'</small>';const btn=document.createElement('button');btn.type='button';btn.textContent=bought?'강화 완료':'🪙 '+item.cost;btn.disabled=bought||coins<item.cost||!ownedSkills.includes(item.id==='shield'||item.id==='parry'||item.id==='transcend'?'shield':item.id.startsWith('absorb')?'absorb':'shockwave')||(item.id==='parry'&&shieldSkillLevel<1)||(item.id==='transcend'&&parryLevel<1);btn.addEventListener('click',()=>{if(bought||coins<item.cost)return;coins-=item.cost;if(item.id==='shield'){shieldSkillLevel=1;localStorage.setItem('dodgeShieldSkillLevel','1');}else if(item.id==='parry'){parryLevel=1;localStorage.setItem('dodgeParryLevel','1');}else if(item.id==='transcend'){transcendLevel=1;transcendParries=0;goldReady=false;goldArmorTime=0;shieldBlocks=0;localStorage.setItem('dodgeTranscendLevel','1');}else if(item.id.startsWith('shockwave')){shockwaveLevel=item.id==='shockwave1'?1:2;localStorage.setItem('dodgeShockwaveLevel',String(shockwaveLevel));}else{energyAbsorbLevel=item.id==='absorb1'?1:2;localStorage.setItem('dodgeEnergyAbsorbLevel',String(energyAbsorbLevel));}saveEconomy();});row.append(info,btn);skillUpgrades.appendChild(row);});
+  const up=document.getElementById('upgradeShop');up.innerHTML='';
+  upgradeData.forEach(item=>{
+   const lv=upgrades[item.id]||0,cost=item.base*(lv+1),max=lv>=5;
+   const row=document.createElement('div');row.className='upgrade-item';
+   const info=document.createElement('div');info.innerHTML='<b>'+item.name+' · Lv.'+lv+'/5</b><small>'+item.desc+'</small>';
+   const btn=document.createElement('button');btn.type='button';btn.textContent=max?'MAX':'🪙 '+cost;btn.disabled=max||coins<cost;
+   btn.addEventListener('click',()=>{if(max||coins<cost)return;coins-=cost;upgrades[item.id]=lv+1;saveEconomy();});
+   row.append(info,btn);up.appendChild(row);
+  });
+  renderDeveloperControls();
+ }
+
+ function renderDeveloperControls(){
+  const host=document.getElementById('devControls');if(!host)return;
+  host.innerHTML='';
+  const addToggle=(label,enabled,detail,action)=>{
+   const row=document.createElement('div');row.className='dev-row';
+   const name=document.createElement('span');name.textContent=label+(detail?' · '+detail:'');
+   const btn=document.createElement('button');btn.type='button';btn.className=enabled?'dev-on':'dev-off';btn.textContent=enabled?'켜짐':'꺼짐';
+   btn.addEventListener('click',()=>{action();saveEconomy();renderDeveloperControls();});
+   row.append(name,btn);host.appendChild(row);
+  };
+  host.insertAdjacentHTML('beforeend','<p class="dev-note"><b>스킬</b></p>');
+  skillData.forEach(item=>addToggle(item.name,ownedSkills.includes(item.id),'',()=>{if(ownedSkills.includes(item.id))ownedSkills=ownedSkills.filter(x=>x!==item.id);else ownedSkills.push(item.id);}));
+  host.insertAdjacentHTML('beforeend','<p class="dev-note"><b>스킬 강화</b></p>');
+  addToggle('방패 강화',shieldSkillLevel>=1,'골든갑옷 7회 조건',()=>{shieldSkillLevel=shieldSkillLevel>=1?0:1;localStorage.setItem('dodgeShieldSkillLevel',String(shieldSkillLevel));});
+  addToggle('패링 초월',parryLevel>=1,'방패로 막은 투사체를 위로 반사',()=>{parryLevel=parryLevel>=1?0:1;localStorage.setItem('dodgeParryLevel',String(parryLevel));});
+  addToggle('골든갑옷 초월',transcendLevel>=1,'패링 20회 후 Q로 5초 발동',()=>{transcendLevel=transcendLevel>=1?0:1;localStorage.setItem('dodgeTranscendLevel',String(transcendLevel));});
+  addToggle('충격파 1단계',shockwaveLevel>=1,'쿨타임·범위 강화',()=>{shockwaveLevel=shockwaveLevel>=1?0:1;localStorage.setItem('dodgeShockwaveLevel',String(shockwaveLevel));});
+  addToggle('충격파 2단계',shockwaveLevel>=2,'초광역 충격파',()=>{shockwaveLevel=shockwaveLevel>=2?1:2;localStorage.setItem('dodgeShockwaveLevel',String(shockwaveLevel));});
+  addToggle('에너지 흡수 1단계',energyAbsorbLevel>=1,'맵 전체 코인 끌어오기',()=>{energyAbsorbLevel=energyAbsorbLevel>=1?0:1;localStorage.setItem('dodgeEnergyAbsorbLevel',String(energyAbsorbLevel));});
+  addToggle('에너지 흡수 2단계',energyAbsorbLevel>=2,'코인 획득 시 골든갑옷 2초',()=>{energyAbsorbLevel=energyAbsorbLevel>=2?1:2;localStorage.setItem('dodgeEnergyAbsorbLevel',String(energyAbsorbLevel));});
+  host.insertAdjacentHTML('beforeend','<p class="dev-note"><b>영구 능력치 강화</b></p>');
+  upgradeData.forEach(item=>addToggle(item.name,(upgrades[item.id]||0)>0,'Lv.'+(upgrades[item.id]||0)+'/5',()=>{upgrades[item.id]=(upgrades[item.id]||0)>0?0:5;}));
+ }
+
+ function showIntro(){
+  running=false;stopMusic();
+  player={x:W/2-16,baseY:H-72,y:H-72,w:32,h:32,jumpHeightNow:0};
+  obstacles=[];spikes=[];pickups=[];reflectedShots=[];parryEffects=[];boss=null;bossBalls=[];score=0;elapsed=0;
+  document.getElementById("setupMenu").classList.remove("hidden");
+  document.getElementById("resultMenu").classList.add("hidden");
+  overlay.classList.remove("hidden");
+  draw();
+ }
+ function setKey(e,down){const jumpKeys=[' ','ArrowUp','w','W'];if(['ArrowLeft','ArrowRight','ArrowUp','a','A','d','D','w','W',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=down;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=down;if(down&&jumpKeys.includes(e.key))startJump();if(down&&(e.key==='q'||e.key==='Q'))activateShield();
+  if(down&&(e.key==='r'||e.key==='R'))activateShockwave();
+  if(down&&(e.key==='c'||e.key==='C'))activateAbsorb();if(down&&(e.key==='f'||e.key==='F'))activatePetSkill();if(down&&e.key==='Enter'&&!running)reset();}
+ window.addEventListener('keydown',e=>setKey(e,true));window.addEventListener('keyup',e=>setKey(e,false));window.addEventListener('blur',()=>{keys.left=false;keys.right=false;pointerX=null;});
+ canvas.addEventListener('pointermove',e=>{if(e.buttons){const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)*W/r.width;}});canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)*W/r.width;});canvas.addEventListener('pointerleave',()=>pointerX=null);
+ function holdButton(id,key){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false));}
+ holdButton('leftBtn','left');holdButton('rightBtn','right');const jumpBtn=document.getElementById('jumpBtn');jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();startJump();});const shieldBtn=document.getElementById('shieldBtn');shieldBtn.addEventListener('pointerdown',e=>{e.preventDefault();activateShield();});
+ document.getElementById('shockwaveBtn').addEventListener('pointerdown',e=>{e.preventDefault();activateShockwave();});
+ document.getElementById('absorbBtn').addEventListener('pointerdown',e=>{e.preventDefault();activateAbsorb();});
+ document.getElementById('petSkillBtn').addEventListener('pointerdown',e=>{e.preventDefault();activatePetSkill();});
+ document.querySelectorAll("[data-map]").forEach(btn=>btn.addEventListener("click",()=>{
+  selectedMap=btn.dataset.map;
+  document.querySelectorAll("[data-map]").forEach(b=>b.classList.toggle("selected",b===btn));
+ }));
+ document.getElementById("menuSkin").addEventListener("change",e=>{
+  if(!ownedSkins.includes(e.target.value)){e.target.value=skin;return;}
+  skin=e.target.value;localStorage.setItem('dodgeEquippedSkin',skin);renderShop();
+ });
+ document.getElementById('devModeBtn').addEventListener('click',()=>{devModeOpen=!devModeOpen;const panel=document.getElementById('devPanel');panel.classList.toggle('hidden',!devModeOpen);document.getElementById('devModeBtn').textContent=devModeOpen?'🛠 개발자 모드 닫기':'🛠 개발자 모드 열기';if(devModeOpen){coins=999999;saveEconomy();renderDeveloperControls();}});
+ document.getElementById('devCoinsBtn').addEventListener('click',()=>{coins=999999;saveEconomy();renderDeveloperControls();});
+ document.getElementById('devResetGame').addEventListener('click',()=>{if(!confirm('게임 진행 데이터, 코인, 스킨, 스킬, 강화, 최고 기록을 모두 초기화할까요?'))return;['dodgeBest','dodgeCoins','dodgeOwnedSkins','dodgeOwnedSkills','dodgeUpgrades','dodgeEquippedSkin','dodgeShieldSkillLevel','dodgeParryLevel','dodgeTranscendLevel','dodgeShockwaveLevel','dodgeEnergyAbsorbLevel','dodgeOwnedPets','dodgeEquippedPet','dodgePetUpgrades'].forEach(k=>localStorage.removeItem(k));location.reload();});
+ document.getElementById('devResetCoins').addEventListener('click',()=>{if(!confirm('보유 코인을 0개로 초기화할까요?'))return;coins=0;saveEconomy();renderDeveloperControls();});
+ document.getElementById('devResetRecord').addEventListener('click',()=>{if(!confirm('최고 기록을 0점으로 초기화할까요?'))return;best=0;localStorage.setItem('dodgeBest','0');bestEl.textContent='0';});
+ document.getElementById("menuStart").addEventListener("click",()=>{document.getElementById("menuSkin").value=skin;reset();});
+ modalBtn.addEventListener("click",showIntro);
+ startBtn.addEventListener("click",showIntro);
+ if(!ownedSkins.includes(skin)){skin='cyan';localStorage.setItem('dodgeEquippedSkin',skin);}
+ document.getElementById('menuSkin').value=skin;
+ renderShop();showIntro();
+})();
+</script>
+</body>
+</html>
